@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>硅基社会</title>
+<meta name="claude:search" content="A cinematic keynote in Chinese about what humans do once AI works with AI, built like a film: every scene has its own look, from a newspaper front page and archival factory photographs to a night-lights world map, a split-flap board and app mock-ups. The presenter advances with a clicker or arrow keys and each press plays the next shot. Like a Keynote or Prezi talk made as motion graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+SC:wght@300;500;700;900&family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--k:1;--acc:#ff5a36;--ai:#8fd3ff;--paper:#f2ece0;--ink:#16140f;--red:#7a0d12;--gold:#e2bd76;--cob:#1d3fd8;--navy:#0a1430}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font:500 44px/1.4 "Noto Sans SC","PingFang SC",sans-serif;color:#f1eee8;cursor:none;user-select:none;-webkit-font-smoothing:antialiased}
+body.cur{cursor:default}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k));overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.scene.show{visibility:visible}
+.ch{display:inline-block;white-space:pre;font-style:normal}
+.abs{position:absolute}
+.fill{position:absolute;inset:0}
+.cover{position:absolute;inset:0;background-size:cover;background-position:center}
+.num{font-family:Inter,sans-serif;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.serif{font-family:"Noto Serif SC",serif}
+.t1{font-size:150px;font-weight:900;line-height:1.05}
+.t2{font-size:96px;font-weight:900;line-height:1.12}
+.t3{font-size:66px;font-weight:700;line-height:1.25}
+.b{font-size:44px;line-height:1.5}
+.s{font-size:30px;opacity:.7}
+.xs{font-size:22px;opacity:.6}
+.acc{color:var(--acc)}.ai{color:var(--ai)}
+.pad{position:absolute;left:150px;right:150px}
+.amb{animation:amb 24s ease-in-out infinite alternate}
+@keyframes amb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
+.credit{position:absolute;right:24px;bottom:16px;font-size:15px;opacity:.55;text-align:right;font-weight:400}
+.tag{display:inline-block;font-size:24px;border:1.5px solid currentColor;border-radius:99px;padding:2px 16px;vertical-align:middle;opacity:.75;font-weight:500}
+/* open */
+#open{background:#000}
+#open .title{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:250px;font-weight:900;letter-spacing:.06em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+#open .sub{position:absolute;left:0;right:0;top:680px;text-align:center;font-size:50px;font-weight:300;letter-spacing:.3em}
+#open .shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+.sweep{position:absolute;top:-20%;bottom:-20%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-15deg);mix-blend-mode:overlay}
+/* maotai */
+#maotai{background:radial-gradient(ellipse at 70% 40%,#9b1218,#5a070b 70%)}
+#maotai .photo{position:absolute;right:150px;top:110px;width:560px;height:860px;border:3px solid var(--gold);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+#maotai .lines{position:absolute;left:150px;top:200px;width:1050px;display:flex;flex-direction:column;gap:44px;color:#f6e7c8}
+#maotai .seal{position:absolute;left:760px;top:700px;width:230px;height:230px;border:8px solid #ff3b2f;color:#ff3b2f;border-radius:18px;font:900 90px/1 "Noto Serif SC";display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);mix-blend-mode:screen}
+/* news */
+#news{background:radial-gradient(ellipse at 50% 30%,#3a2f25,#120d09 75%)}
+.paper{position:absolute;left:310px;top:70px;width:1300px;height:940px;background:var(--paper);color:var(--ink);padding:46px 60px;box-shadow:0 50px 120px rgba(0,0,0,.7);transform-origin:50% 40%}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:6px double var(--ink);padding-bottom:10px}
+.mast b{font:900 104px/1 "Noto Serif SC";letter-spacing:.08em}
+.mast span{font-size:22px;text-align:right;line-height:1.5}
+.hl{font:900 92px/1.15 "Noto Serif SC";margin-top:26px;position:relative}
+.mark{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:44%;background:#ffd400;z-index:-1;transform-origin:left;transform:scaleX(0)}
+.deck{font:500 32px/1.5 "Noto Serif SC";margin-top:18px;border-bottom:1.5px solid var(--ink);padding-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:22px}
+.cols i{display:block;height:14px;background:#c9c1b1;margin:0 0 13px}
+.cols .pic{height:250px;background:#000 center/cover;margin-bottom:12px;filter:grayscale(1) contrast(1.1)}
+#news .red{background:#d21f1f}
+.ten{font-size:520px;line-height:.8;color:#fff}
+.speed i{position:absolute;left:50%;top:50%;height:4px;background:rgba(255,255,255,.55);transform-origin:0 50%}
+#news .night{background:linear-gradient(#060b1e,#14204a)}
+.snow i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:snow linear infinite}
+@keyframes snow{from{transform:translateY(-60px)}to{transform:translateY(1150px)}}
+/* position */
+#position{background:#000}
+#position .L{position:absolute;left:0;top:0;bottom:0;width:100%;background:#efece5;color:#111;padding:200px 150px}
+#position .R{position:absolute;left:50%;top:0;bottom:0;right:0;background:#0b0b0d;padding:200px 120px}
+#position .bot{position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--acc);color:#111;display:flex;align-items:center;padding:0 150px}
+/* flap */
+.flaps{display:flex;gap:22px;justify-content:center}
+.flap{position:relative;width:230px;height:330px;border-radius:16px;background:#1d1e22;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;perspective:800px}
+.flap .g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 260px/1 Inter;color:#f4efe2}
+.flap .leaf{opacity:0;position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(#2a2b31,#202126);transform-origin:50% 100%;backface-visibility:hidden;border-bottom:1px solid #000}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#050506}
+/* acts */
+.act{background:#08080a}
+.act .lab{font:700 40px Inter;color:var(--acc);letter-spacing:.04em}
+/* speed */
+.graph{background-color:#f3efe6;background-image:linear-gradient(#ddd5c5 1px,transparent 1px),linear-gradient(90deg,#ddd5c5 1px,transparent 1px);background-size:60px 60px;color:var(--ink)}
+/* gap */
+#gap{background:#000}
+#gap .map{position:absolute;left:0;top:60px;width:1920px;height:960px;transform-origin:0 0}
+#gap .map img{width:100%;height:100%;display:block}
+#gap .lg{position:absolute;left:0;top:0;bottom:0;width:820px;background:linear-gradient(90deg,rgba(0,0,0,.92) 60%,transparent)}
+#gap .steps{position:absolute;left:150px;top:170px;display:flex;flex-direction:column;gap:40px;width:600px}
+#gap .steps .num{font-size:80px;line-height:1;color:var(--gold)}
+/* three */
+#three{background:var(--paper);color:var(--ink)}
+.dots{position:absolute;left:150px;top:250px;display:grid;grid-template-columns:repeat(40,14px);gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#2b2822}
+#three .legend{position:absolute;left:1080px;top:250px;display:flex;flex-direction:column;gap:50px}
+#three .legend .num{font-size:90px;line-height:1}
+#three .zoomr{position:absolute;inset:0;background:#e3261b;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 150px}
+/* covid */
+#covid{background:#24201b}
+.cal{position:absolute;left:180px;top:120px;width:720px;height:860px;background:#fbf8f1;color:var(--ink);border-radius:8px;box-shadow:0 40px 90px rgba(0,0,0,.6);transform-origin:50% 0;padding:0 0 30px}
+.cal .hd{background:#c8241c;color:#fff;text-align:center;padding:28px 0;font:900 70px/1 Inter;border-radius:8px 8px 0 0}
+.cal .mo{text-align:center;font:900 150px/1.1 "Noto Sans SC";margin:20px 0}
+.cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:0 40px;font:600 30px Inter;text-align:center;color:#555}
+/* agi */
+#agi{background:#f6f6f3;color:#121212}
+.cands{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;width:1620px}
+.cand{height:170px;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:26px;color:#444}
+.cand b{width:70px;height:70px;border-radius:50%;background:#d8dbe0;display:flex;align-items:center;justify-content:center;font:700 28px Inter;color:#fff}
+.timer{font:800 110px/1 Inter;font-variant-numeric:tabular-nums}
+/* phd */
+#phd{background:var(--cob)}
+.ladder{position:absolute;left:150px;right:150px;bottom:330px;height:520px;display:flex;gap:50px;align-items:flex-end}
+.ladder>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:16px}
+.ladder i{display:block;width:100%;background:rgba(255,255,255,.3);border-radius:10px 10px 0 0;transform-origin:bottom}
+.ladder .p i{background:#fff}
+.ladder span{font-size:40px;font-weight:700}
+.cap{position:absolute;width:200px}
+/* pin */
+#pin{background:#ece2cc;color:#2a1d0e}
+#pin .eng{position:absolute;left:560px;top:150px;width:1210px;height:929px;background:center/contain no-repeat;mix-blend-mode:multiply}
+#pin .smith{position:absolute;left:150px;top:330px;width:330px;height:410px;border-radius:50%;background:center 20%/cover;border:6px solid #2a1d0e;filter:sepia(.5)}
+.mk{position:absolute;width:52px;height:52px;margin:-26px;border-radius:50%;background:#c8241c;color:#fff;font:800 24px/52px Inter;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* motor */
+#motor{background:#000}
+#motor .ph{position:absolute;inset:0;background:center/cover;filter:sepia(.6) contrast(1.1) brightness(.8)}
+#motor .ford{filter:sepia(.35) contrast(1.15) brightness(.85)}
+.panel{position:absolute;top:0;bottom:0;right:0;width:820px;background:rgba(8,8,10,.86);padding:150px 90px;display:flex;flex-direction:column;gap:30px}
+.chart{width:640px;height:260px}
+.chart path{fill:none;stroke-width:8;stroke-linecap:round}
+.lbl{position:absolute;font-size:34px;font-weight:700;background:#000;color:#fff;padding:6px 18px;border-left:6px solid var(--acc)}
+#around{background:#0b0b0d}
+.arn{position:absolute;top:0;width:480px;margin-left:-240px;text-align:center}
+.arn i{display:block;width:44px;height:44px;margin:98px auto 30px;border-radius:50%;background:#0b0b0d;border:6px solid #3a3f47}
+.arn.hot i{border-color:var(--acc);background:var(--acc);box-shadow:0 0 40px var(--acc)}
+.arn.hot .t3{color:var(--acc)}
+/* nodiv */
+#nodiv{background:var(--acc);color:#111}
+.burst{position:absolute;left:1400px;top:540px}
+.burst b{position:absolute;width:64px;height:64px;margin:-32px;background:#111;border-radius:8px}
+.one{position:absolute;left:1400px;top:540px;width:300px;height:300px;margin:-150px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px;font-weight:900;line-height:1.3}
+.orbit{position:absolute;left:1400px;top:540px;width:520px;height:520px;margin:-260px;border:2px dashed rgba(0,0,0,.35);border-radius:50%;animation:spin 18s linear infinite}
+.orbit i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #111}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* quote */
+#quote1{background:#060606}
+/* org */
+#orgc{background:#e9e3d6;color:#1b1b1b}
+#orgc .doc{position:absolute;left:640px;top:0;width:820px;height:1293px;background:center top/cover;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#orgc .tint{position:absolute;left:640px;top:0;width:820px;height:1080px;background:#e3261b;mix-blend-mode:multiply;opacity:0}
+.stamp{position:absolute;border:10px solid #e3261b;color:#e3261b;font:900 110px/1 "Noto Serif SC";padding:20px 40px;border-radius:14px;transform:rotate(-10deg);background:rgba(255,255,255,.75)}
+/* navy */
+.navy{background:radial-gradient(ellipse at 50% 40%,#13245a,#050a1a 75%)}
+.net line{stroke:rgba(143,211,255,.5);stroke-width:2}
+.net circle{fill:var(--ai)}
+/* map hub */
+.hubc{position:absolute;left:960px;top:540px;transform:translate(-50%,-50%);text-align:center}
+.node{position:absolute;width:330px;height:180px;margin:-90px -165px;border-radius:20px;background:rgba(10,20,48,.9);border:2px solid rgba(143,211,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .5s,box-shadow .5s}
+.node b{font-size:50px}.node span{font-size:26px;opacity:.6}
+.node.done{filter:brightness(.4)}
+.node.cur{border-color:var(--acc);box-shadow:0 0 60px rgba(255,90,54,.45)}
+.node.cur b{color:var(--acc)}
+.links line{stroke:rgba(143,211,255,.25);stroke-width:2}
+/* social */
+.feed{position:absolute;right:150px;top:0;width:640px;height:1080px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.feed .col{display:flex;flex-direction:column;gap:22px;animation:feed 40s linear infinite}
+@keyframes feed{to{transform:translateY(-50%)}}
+.post{background:#111a33;border:1px solid #23305a;border-radius:18px;padding:22px 26px;font-size:28px;line-height:1.45}
+.post .u{display:flex;align-items:center;gap:14px;font-size:22px;opacity:.75;margin-bottom:10px}
+.post .u i{width:40px;height:40px;border-radius:10px;background:var(--ai)}
+.big{font:900 200px/1 Inter;color:var(--ai);letter-spacing:-.04em}
+/* swarm */
+#swarm{background:#050a1a}
+#swarm canvas{position:absolute;inset:0}
+/* deal */
+#deal{background:#0b1630}
+.bub{position:absolute;max-width:640px;padding:24px 32px;border-radius:24px;font-size:34px;background:#16254d}
+.bub.r{background:#1f3b2c}
+.price{position:absolute;font:900 64px Inter;color:#ffd166}
+/* hire */
+#hire{background:#f3f1ec;color:#111}
+.job{position:absolute;width:560px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:26px 30px;font-size:30px}
+.job small{display:block;font-size:22px;color:#777;margin-top:8px}
+.job .by{display:inline-block;background:#111;color:#fff;font-size:20px;padding:2px 12px;border-radius:6px;margin-bottom:10px}
+/* chaos */
+#chaos{background:#140303;color:#ffd9d2}
+.term{position:absolute;inset:0;padding:40px 60px;font:500 24px/1.5 ui-monospace,Menlo,monospace;color:rgba(255,70,50,.35);white-space:pre;overflow:hidden}
+.rgb{text-shadow:6px 0 rgba(255,0,60,.8),-6px 0 rgba(0,200,255,.6)}
+/* demo */
+#demo,#demob{background:#0b0d12}
+.vs{display:grid;grid-template-columns:1fr 160px 1fr;gap:30px;align-items:center}
+.card{border-radius:24px;padding:46px;background:#151a24;border:2px solid #232b3a;font-size:40px;line-height:1.5}
+.card .s{display:block;margin-bottom:16px}
+.msg{max-width:62%;padding:18px 28px;border-radius:20px;font-size:32px;line-height:1.45;background:#171b24;border:1px solid #262d3b}
+.msg.r{align-self:flex-end;border-color:rgba(143,211,255,.4)}
+.msg small{display:block;font-size:20px;opacity:.6}
+/* demoend / sum */
+.cols3{display:flex;gap:40px}
+.cols3>div{flex:1;border-top:6px solid var(--acc);padding-top:30px}
+.cols3 b{display:block;font-size:96px;font-weight:900;line-height:1.1}
+/* act3 warm */
+.warm{background:#f3ede2;color:#1a1714}
+.rcard{position:absolute;top:330px;width:380px;height:560px;margin-left:-190px;border-radius:24px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.1);padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;transition:box-shadow .5s}
+.rcard em{position:absolute;top:30px;left:36px;font:900 170px/1 Inter;font-style:normal;color:#eee6d8}
+.rcard b{font-size:68px;position:relative}.rcard span{font-size:28px;color:#777;position:relative}
+.rcard.done{filter:opacity(.4)}
+.rcard.cur{box-shadow:0 0 0 5px var(--acc),0 30px 70px rgba(255,90,54,.3)}
+.rcard.cur em{color:#ffd9cc}
+.tear{position:absolute;left:150px;top:300px;width:520px;height:600px;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.15);overflow:hidden;text-align:center}
+.tear .hd{background:#c8241c;color:#fff;font:700 40px/1 "Noto Sans SC";padding:26px}
+.tear .n{font:900 300px/1 Inter;margin-top:40px}
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;width:1220px}
+.tiles b{height:78px;border-radius:10px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);font:600 18px/78px Inter;color:#999;text-align:center;position:relative}
+.tiles b.keep{background:var(--acc);color:#fff}
+.zoomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:900px}
+.zoomgrid b{aspect-ratio:16/10;border-radius:12px;background:#1d2027;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.zoomgrid b svg{width:55%;opacity:.5}
+.zoomgrid b span{position:absolute;left:10px;top:8px;font:700 20px "Noto Sans SC";background:#e3261b;color:#fff;padding:2px 10px;border-radius:5px}
+.zoomgrid b.me span{background:#fff;color:#111}
+.scan{position:absolute;left:0;right:0;height:6px;background:var(--acc);box-shadow:0 0 30px var(--acc)}
+/* sum */
+#sum .colw{position:absolute;top:0;bottom:0;width:480px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 50px 140px}
+#sum .colw b{font-size:110px;font-weight:900;line-height:1.1}
+/* video */
+.vslot{position:relative;border:2px dashed #3a3f47;border-radius:18px;overflow:hidden;background:#0f1114;display:flex;align-items:center;justify-content:center}
+.vslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.vslot.has video{display:block}.vslot.has{border-style:solid;border-color:#2a2e35}
+.vslot button{font:500 26px "Noto Sans SC";color:#aaa;background:none;border:1px solid #3a3f47;border-radius:99px;padding:14px 28px;cursor:pointer;min-height:48px}
+.vslot.has button{display:none}
+.vslot .badge{position:absolute;right:18px;top:16px;font-size:24px;background:var(--acc);color:#fff;padding:2px 14px;border-radius:6px;z-index:2}
+.vslot .lb{position:absolute;left:18px;top:16px;font-size:24px;color:#fff;background:rgba(0,0,0,.55);padding:2px 14px;border-radius:6px;z-index:2}
+/* chrome */
+#hud{position:fixed;left:0;right:0;top:0;padding:16px 24px;display:flex;justify-content:space-between;font:500 13px/1 "Noto Sans SC";color:rgba(255,255,255,.35);pointer-events:none;mix-blend-mode:difference}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--acc);width:0;transition:width .8s}
+body.nohud #hud,body.nohud #bar{opacity:0}
+#black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}
+body.blk #black{opacity:1}
+#notes{position:fixed;left:16px;bottom:16px;max-width:560px;background:rgba(18,20,24,.95);border:1px solid #2a2e35;border-radius:10px;padding:14px 18px;font:400 15px/1.6 "Noto Sans SC";color:#c9ccd2;display:none}
+body.nt #notes{display:block}#notes b{color:#fff}
+#hint{position:fixed;bottom:36px;left:0;right:0;text-align:center;font:500 15px/1.6 "Noto Sans SC";color:#777;transition:opacity .6s}
+#hint kbd{border:1px solid #444;border-radius:4px;padding:1px 7px;margin:0 2px;font:inherit}
+body.go #hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.amb,.orbit,.feed .col,.snow i{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="scene" id="open" data-act="开场" data-t="0:00–3:00">
+  <div class="fill" id="op-bg"><div class="cover amb" style="background-image:url(img/wafer.jpg);background-size:170%;background-position:35% 55%"></div></div>
+  <div class="fill shade"></div><div class="sweep" id="op-sw"></div>
+  <h1 class="title" id="op-t">硅基社会</h1>
+  <p class="sub" id="op-s">AI 与 AI 的社会里，人做什么</p>
+  <p class="credit" id="op-c">硅片照片：Wikimedia Commons，CC BY-SA 4.0</p>
+</section>
+
+<section class="scene" id="maotai" data-act="开场" data-t="0:00–3:00">
+  <div class="photo" id="mt-ph"><div class="cover amb" style="background-image:url(img/moutai.jpg)"></div></div>
+  <div class="lines serif">
+    <p class="t3" id="mt-1">你的钱，可能是喝茅台挣的。</p>
+    <p class="b" id="mt-2" style="opacity:.75">太阳底下无新事。</p>
+    <p class="t3" id="mt-3">如果你希望你儿子也去喝茅台挣——</p>
+    <p class="t2" id="mt-4" style="color:var(--gold)">我觉得，没有问题。</p>
+  </div>
+  <div class="seal" id="mt-seal">没问题</div>
+  <p class="credit">茅台照片：Wikimedia Commons，CC BY-SA 4.0</p>
+</section>
+
+<section class="scene" id="news" data-act="开场" data-t="0:00–3:00">
+  <div class="paper" id="nw-p">
+    <div class="mast"><span>2026 年 12 月<br>第 0001 期</span><b>硅基日报</b><span>示意版面<br>非真实报纸</span></div>
+    <h2 class="hl">Anthropic 联合创始人：明年会感觉像今年的 <span style="position:relative;white-space:nowrap"><span class="mark" id="nw-mk" style="--l:-10px;--t:52%;--w:calc(100% + 20px)"></span>10 倍</span></h2>
+    <p class="deck">Jack Clark 接受英国天空新闻采访：“所以圣诞节，好好睡一觉。”</p>
+    <div class="cols"><div><div class="pic" style="background-image:url(img/chip.jpg)"></div><i></i><i></i><i style="width:70%"></i></div><div><i></i><i></i><i></i><i></i><i style="width:80%"></i><i></i><i></i><i></i><i style="width:60%"></i><i></i><i></i></div><div><i></i><i></i><i style="width:85%"></i><i></i><i></i><i></i><i></i><i style="width:50%"></i><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="fill red" id="nw-red">
+    <div class="speed fill" id="nw-sp"></div>
+    <div class="fill" style="display:flex;align-items:center;justify-content:center;gap:40px">
+      <p class="t2" style="color:#fff;width:520px;line-height:1.2">明年会感觉像今年的</p>
+      <p class="ten num" id="nw-10"><span id="nw-n">1</span>×</p>
+    </div>
+  </div>
+  <div class="fill night" id="nw-night"><div class="snow fill" id="nw-snow"></div>
+    <div class="fill" style="display:flex;align-items:center;justify-content:center"><p class="t2 serif" id="nw-sl">所以圣诞节，好好睡一觉。</p></div>
+  </div>
+</section>
+
+<section class="scene" id="position" data-act="开场" data-t="0:00–3:00">
+  <div class="L" id="ps-L"><p class="s">另外两位老师</p><p class="t1" style="font-size:130px">人用 AI</p><p class="b" style="opacity:.6">今天就能用上</p></div>
+  <div class="R" id="ps-R"><p class="s">我讲的</p><p class="t1" style="font-size:120px">AI 用 AI<br>之后</p><p class="b acc">人还剩什么用？</p></div>
+  <div class="bot" id="ps-B"><p class="t2">我今天的任务：让大家<span id="ps-z" style="display:inline-block;color:#fff">今晚睡不着</span>。</p></div>
+</section>
+
+<section class="scene act" id="act1" data-act="第一幕" data-t="3:00–9:00">
+  <div class="abs" style="left:0;right:0;top:200px"><div class="flaps" id="a1-f"></div></div>
+  <div class="pad" style="top:640px;text-align:center"><p class="lab" id="a1-l">第一幕</p><h1 class="t1" id="a1-t">你活在哪一年</h1></div>
+</section>
+
+<section class="scene graph" id="speed" data-act="第一幕 · 速度" data-t="3:00–5:00">
+  <div class="pad" style="top:90px"><p class="s" id="sp-s">Elad Gil，年度长文开篇</p><p class="t2" id="sp-t">AI 时代的一年 ≈ 正常时期的 <span style="color:#d21f1f">2–3 年</span></p></div>
+  <svg class="abs" style="left:150px;top:380px;overflow:visible" width="1620" height="560" viewBox="0 0 1620 560">
+    <line id="sp-ax" x1="0" y1="540" x2="1620" y2="540" stroke="#16140f" stroke-width="3"/>
+    <g font-size="26" fill="#6b6457" font-family="Inter" id="sp-yrs"><text x="0" y="580">2019</text><text x="400" y="580">2021</text><text x="800" y="580">2023</text><text x="1200" y="580">2025</text><text x="1540" y="580">2026</text></g>
+    <path id="sp-c" d="M0 536 C 600 534, 1000 520, 1250 420 S 1520 120, 1600 20" fill="none" stroke="#d21f1f" stroke-width="8" stroke-linecap="round"/>
+    <circle id="sp-dot" r="16" fill="#d21f1f" cx="0" cy="536"/>
+  </svg>
+  <div class="abs" id="sp-cl" style="left:1060px;top:330px;text-align:right;width:500px"><p class="num" style="font-size:150px;line-height:1;color:#d21f1f"><span id="sp-h">0</span>h</p><p class="s" style="opacity:1">AI 已能独立干完人类专家约 27 小时的活</p></div>
+  <p class="abs xs" id="sp-n" style="left:150px;top:990px;opacity:.7">METR：AI 能独立完成的任务长度，约每 3.6 个月翻一倍 · 曲线为示意</p>
+</section>
+
+<section class="scene" id="gap" data-act="第一幕 · 鸿沟" data-t="3:00–5:00">
+  <div class="map" id="gp-m"><img src="img/lights.jpg" alt="">
+    <svg class="abs" style="left:0;top:0" width="1920" height="960" viewBox="0 0 1920 960">
+      <circle id="gp-r1" cx="307" cy="278" r="12" fill="none" stroke="#e2bd76" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <circle id="gp-r2" cx="307" cy="278" r="45" fill="none" stroke="#e2bd76" stroke-width="3" vector-effect="non-scaling-stroke" opacity=".8"/>
+      <circle id="gp-r3" cx="307" cy="278" r="160" fill="none" stroke="#e2bd76" stroke-width="3" vector-effect="non-scaling-stroke" opacity=".6"/>
+      <circle id="gp-c" cx="307" cy="278" r="1.6" fill="#ff5a36"/>
+    </svg>
+  </div>
+  <div class="lg"></div>
+  <div class="steps">
+    <p class="s">认知鸿沟 · Elad Gil</p>
+    <div id="gp-0"><p class="t3 acc">前沿实验室</p></div>
+    <div id="gp-1"><p class="num">6 个月</p><p class="b">领先旧金山湾区</p></div>
+    <div id="gp-2"><p class="num">6 个月</p><p class="b">湾区领先整个科技圈</p></div>
+    <div id="gp-3"><p class="num">1 年 +</p><p class="b">科技圈领先世界其他地方</p></div>
+  </div>
+  <p class="credit">夜间灯光图：NASA / DMSP，公有领域</p>
+</section>
+
+<section class="scene" id="three" data-act="第一幕 · 三种人" data-t="3:00–5:00">
+  <p class="abs s" style="left:150px;top:140px;opacity:.7">Elad Gil：世界上有三种人</p>
+  <div class="dots" id="th-d"></div>
+  <div class="legend">
+    <div id="th-0"><p class="num" style="color:#6b6457">99%</p><p class="b">用用聊天机器人<br><span style="opacity:.55">活在一两年前</span></p></div>
+    <div id="th-1"><p class="num" style="color:#1d6fd8">1%</p><p class="b">AI 原生的人和公司<br><span style="opacity:.55">活在当下</span></p></div>
+  </div>
+  <div class="zoomr" id="th-z"><p class="num" style="font-size:260px;line-height:1">0.0001%</p><p class="t3">前沿实验室里的人，活在<b>未来</b>。</p></div>
+</section>
+
+<section class="scene act" id="youare" data-act="第一幕 · 你活在哪一年" data-t="3:00–5:00">
+  <p class="pad t3" id="ya-s" style="top:170px;text-align:center">按这个算法，在座各位，大概活在</p>
+  <div class="abs" style="left:0;right:0;top:420px"><div class="flaps" id="ya-f"></div></div>
+</section>
+
+<section class="scene" id="covid" data-act="第一幕 · 你活在哪一年" data-t="3:00–5:00">
+  <div class="cal" id="cv-cal"><div class="hd">2020</div><div class="mo">二月</div><div class="days" id="cv-d"></div></div>
+  <div class="abs" style="left:1020px;top:260px;width:760px;display:flex;flex-direction:column;gap:40px">
+    <p class="s" id="cv-s">Matt Shumer《Something Big Is Happening》，几千万人读过</p>
+    <p class="t2" id="cv-t">现在，就像<br>2020 年 2 月的新冠。</p>
+    <p class="t3" id="cv-q" style="opacity:.7">大多数人还觉得：<br>“有点夸张。”</p>
+  </div>
+</section>
+
+<section class="scene" id="agi" data-act="第一幕 · AI 成了员工" data-t="5:00–6:30">
+  <div class="pad" style="top:110px"><p class="s" id="ag-s">红杉资本，今年 1 月</p><p class="t1" id="ag-t">2026，这就是 AGI。</p></div>
+  <div class="pad" id="ag-def" style="top:420px"><p class="t3">AGI = <span style="background:#121212;color:#f6f6f3;padding:0 18px">自己把事情搞清楚的能力</span></p></div>
+  <div class="pad" id="ag-hire" style="top:420px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px"><p class="b">“很快你就能雇一个 Agent。”创始人让它找一个人选……</p><p class="timer" id="ag-tm">00:00</p></div>
+    <div class="cands" id="ag-c"></div>
+  </div>
+  <p class="pad t3" id="ag-r" style="top:930px"><span class="num" style="font-size:80px">31</span> 分钟后，短名单只剩一个名字。</p>
+</section>
+
+<section class="scene" id="phd" data-act="第一幕 · AI 成了员工" data-t="5:00–6:30">
+  <div class="ladder" id="ph-l">
+    <div><i style="height:180px"></i><span>大专生</span><p class="xs">把工厂转起来</p></div>
+    <div><i style="height:260px"></i><span>本科生</span><p class="xs">把公司开起来</p></div>
+    <div><i style="height:340px"></i><span>研究生</span><p class="xs">把公司开起来</p></div>
+    <div class="p"><i style="height:500px"></i><span>顶级 AI ≈ 博士</span><p class="xs">现在</p></div>
+  </div>
+  <svg class="cap" id="ph-cap" viewBox="0 0 200 120" style="left:1395px;top:40px"><polygon points="100,10 195,45 100,80 5,45" fill="#111"/><rect x="55" y="58" width="90" height="40" fill="#111"/><line x1="180" y1="45" x2="180" y2="105" stroke="#ffd166" stroke-width="5"/></svg>
+  <p class="pad b" id="ph-q" style="top:790px">你没有这个博士，公司一样在赚钱。<span style="opacity:.6">那为什么你赚得越来越少？</span></p>
+  <p class="pad t2" id="ph-a" style="top:900px;color:#ffd166">因为很多公司有了博士。</p>
+</section>
+
+<section class="scene" id="pin" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="eng" id="pn-e" style="background-image:url(img/pin.jpg)"></div>
+  <div class="smith" id="pn-s" style="background-image:url(img/smith.jpg)"></div>
+  <p class="abs xs" id="pn-sc" style="left:150px;top:760px;width:330px;text-align:center">亚当·斯密</p>
+  <div class="pad" style="top:80px"><p class="s" id="pn-k">必讲观点</p><p class="t2" id="pn-t">传统的高效率：<span style="color:#c8241c">分工</span></p></div>
+  <div class="fill" id="pn-m"></div>
+  <div class="abs" id="pn-c1" style="left:150px;top:830px;width:420px"><p class="b">一枚别针，拆成约 <b style="color:#c8241c">18</b> 道工序</p></div>
+  <div class="abs" id="pn-c2" style="left:560px;top:880px;padding:20px 40px;background:#2a1d0e;color:#ece2cc"><p class="b">10 个工人，一天 <span class="num" style="font-size:80px;color:#ffb199"><span id="pn-n">0</span></span> 枚</p></div>
+  <div class="fill" id="pn-c3" style="background:rgba(42,29,14,.92);color:#ece2cc;display:flex;align-items:center;padding:0 150px"><p class="t2">两百多年来，企业变大靠的就是：<br><span style="color:#ffb199">分工更细，部门更多。</span></p></div>
+  <p class="credit" style="color:#2a1d0e">《百科全书》别针工厂版画（1762）、斯密像：公有领域</p>
+</section>
+
+<section class="scene" id="river" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="fill" id="rv-ph"><div class="ph amb cover" style="background-image:url(img/river.jpg);filter:sepia(.55) contrast(1.05) brightness(.75)"></div></div>
+  <svg class="fill" id="rv-svg" viewBox="0 0 1920 1080" style="opacity:.0"><path d="M-50 860 C 400 760, 700 980, 1100 860 S 1700 760, 1980 820" stroke="#5aa7d8" stroke-width="90" fill="none" opacity=".6"/></svg>
+  <div class="fill" style="background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 60%)"></div>
+  <div class="pad" style="top:160px;width:1000px">
+    <p class="s" id="rv-k">历史上已经发生过一次</p>
+    <p class="t2" id="rv-t">工厂的中心，<br>换过三次。</p>
+    <div id="rv-1" style="margin-top:60px"><p class="num" style="font-size:40px;color:var(--gold)">第一次 · 水力时代</p><p class="t3">工厂<span style="color:#8fd3ff">围着河</span>建。<br>选址由动力决定。</p><p class="xs" style="margin-top:14px">美国最早的水力棉纺厂之一，就建在这道水坝边</p></div>
+  </div>
+  <p class="credit" id="rv-c">罗德岛斯莱特纺织厂旁的黑石河水坝：Wikimedia Commons，CC BY-SA 4.0</p>
+</section>
+
+<section class="scene" id="motor" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="fill" id="mo-a"><div class="ph amb" style="background-image:url(img/lineshaft.jpg);background-position:center 30%"></div></div>
+  <div class="lbl" id="mo-l1" style="left:150px;top:150px">第二次 · 蒸汽时代：工厂进了城，但一根传动轴带动整座厂房，机器只能沿着轴排</div>
+  <div class="panel" id="mo-p1">
+    <p class="s">电来了，第一步</p><p class="t3">只把蒸汽机换成一台大电机，<br><span class="ai">轴还在，布局没动</span>。</p>
+    <svg class="chart" viewBox="0 0 640 260"><line x1="0" y1="250" x2="640" y2="250" stroke="#555" stroke-width="2"/><path id="mo-c1" d="M10 180 L 630 172" stroke="#8fd3ff"/></svg>
+    <p class="b">生产力：几乎不变</p>
+  </div>
+  <div class="fill" id="mo-b"><div class="ph ford amb" style="background-image:url(img/ford.jpg)"></div></div>
+  <div class="lbl" id="mo-l2" style="left:150px;top:150px">1913 · 福特海兰帕克工厂</div>
+  <div class="panel" id="mo-p2">
+    <p class="s">第三次 · 1920 年代</p><p class="t3">每台机器装上自己的小电机，传动轴拆掉，<br><span class="acc">厂房围着产品和流程重排</span>。</p>
+    <svg class="chart" viewBox="0 0 640 260"><line x1="0" y1="250" x2="640" y2="250" stroke="#555" stroke-width="2"/><path id="mo-c2" d="M10 180 L 300 172 C 420 160, 500 80, 630 14" stroke="#ff5a36"/></svg>
+    <p class="b">效率爆发。前后用了 30–40 年（经济史学家 Paul David）</p>
+  </div>
+  <p class="credit">传动轴、福特流水线照片：公有领域</p>
+</section>
+
+<section class="scene" id="around" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <p class="pad s" style="top:90px" id="ar-k">工厂的中心，一路在变</p>
+  <div class="abs" id="ar-rail" style="left:0;top:330px;width:3000px;height:420px">
+    <div class="abs" style="left:240px;right:240px;top:118px;height:6px;background:#2a2e35"></div>
+    <div class="abs" id="ar-fill" style="left:240px;width:2520px;top:118px;height:6px;background:var(--acc);transform-origin:left;transform:scaleX(0)"></div>
+    <div class="arn" style="left:240px"><i></i><p class="s">水力</p><p class="t3">围着河</p></div>
+    <div class="arn" style="left:1080px"><i></i><p class="s">蒸汽</p><p class="t3">围着轴</p></div>
+    <div class="arn" style="left:1920px"><i></i><p class="s">电力</p><p class="t3">围着产品</p></div>
+    <div class="arn hot" style="left:2760px"><i></i><p class="s">AI</p><p class="t3">围着结果</p></div>
+  </div>
+  <p class="pad b" id="ar-1" style="top:820px">以前是：<b>动力在哪，工厂就在哪</b>。电力让工厂围着产品转。</p>
+  <p class="pad t3" id="ar-2" style="top:800px">AI 会让组织<span class="acc">围着结果转</span>，而不是围着部门和人头。</p>
+  <div class="fill" id="ar-x" style="background:rgba(0,0,0,.93);display:flex;flex-direction:column;justify-content:center;padding:0 150px;gap:30px">
+    <p class="t2">今天大部分公司用 AI，<br>还停在<span class="acc">“围着轴”</span>：换了马达，没换厂房。</p>
+    <p class="b" style="opacity:.65">组织架构、部门分工、审批流程，都是按“人是唯一的智能来源”设计的，AI 只是塞进去的一台更快的马达。</p>
+  </div>
+</section>
+
+<section class="scene" id="nodiv" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="pad" style="top:110px"><p class="t2" id="nd-t">AI 时代的高效率：<br>不分工</p><p class="b" id="nd-s" style="margin-top:20px;width:820px">每道工序的成本接近零，最贵的只剩：交接、开会、等待。</p></div>
+  <div class="burst" id="nd-b"></div>
+  <div class="orbit" id="nd-o"><i style="left:50%;top:0"></i><i style="left:100%;top:50%"></i><i style="left:50%;top:100%"></i><i style="left:0;top:50%"></i><i style="left:85%;top:15%"></i><i style="left:15%;top:85%"></i></div>
+  <div class="one" id="nd-1">一个<br>完整的人</div>
+  <div class="abs" id="nd-m" style="left:150px;top:560px"><p class="num" style="font-size:150px;line-height:1"><span id="nd-n">0</span> 亿美元</p><p class="s" style="opacity:.8">Medvi · 两个人 · 第一年的销售额</p></div>
+  <div class="abs" id="nd-a" style="left:150px;top:830px"><p class="t3">a16z 预测 2027：一个高中生 + 一群 Agent = 10 亿美元公司 <span class="tag">预测</span></p></div>
+</section>
+
+<section class="scene" id="quote1" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="pad" style="top:280px"><p class="t3" id="q-1" style="opacity:.9">工业时代的效率，来自把一个人拆成一道工序；</p></div>
+  <div class="pad" style="top:520px"><p class="t2" id="q-2">AI 时代的效率，来自让一个人<br><span class="acc">重新变回一个完整的人</span>。</p></div>
+</section>
+
+<section class="scene" id="orgc" data-act="第一幕 · 必讲：不分工" data-t="6:30–9:00">
+  <div class="doc" id="oc-d" style="background-image:url(img/org1855.jpg)"></div>
+  <div class="tint" id="oc-tint"></div>
+  <div class="abs" id="oc-l" style="left:110px;top:200px;width:480px"><p class="s">1855 年</p><p class="t3">纽约—伊利铁路的组织架构图，已知最早的一批。</p></div>
+  <div class="stamp" id="oc-st" style="left:760px;top:420px">最大的成本</div>
+  <div class="abs" id="oc-q" style="left:1500px;top:240px;width:380px"><p class="t3">你公司那张组织架构图，可能就是你<span style="color:#e3261b">最大的成本</span>。</p></div>
+  <p class="credit" style="color:#333">Daniel McCallum 绘，1855，公有领域</p>
+</section>
+
+<section class="scene navy" id="shift" data-act="第一幕 → 第二幕" data-t="8:30–9:00">
+  <svg class="net fill" id="sh-n" viewBox="0 0 1920 1080"></svg>
+  <div class="fill" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center">
+    <p class="t2" id="sh-1">分工没有消失。</p><p class="t2" id="sh-2">它从人身上，转移到了 <span class="ai">AI 之间</span>。</p>
+  </div>
+</section>
+
+<section class="scene navy" id="act2" data-act="第二幕" data-t="9:00–15:00">
+  <div class="pad" style="top:330px"><p class="lab" style="font:700 40px Inter;color:var(--acc)" id="a2-l">第二幕</p><h1 class="t1 rgb" id="a2-t" style="font-size:200px">硅基社会<br>已经开张</h1></div>
+</section>
+
+<section class="scene navy" id="map" data-act="第二幕 · 硅基社会" data-t="9:00–15:00" data-hub="1">
+  <svg class="links fill" viewBox="0 0 1920 1080"><line x1="960" y1="540" x2="960" y2="190"/><line x1="960" y1="540" x2="1590" y2="420"/><line x1="960" y1="540" x2="1350" y2="850"/><line x1="960" y1="540" x2="570" y2="850"/><line x1="960" y1="540" x2="330" y2="420"/></svg>
+  <div class="hubc"><p class="t3">硅基社会</p><p class="xs">每一条，对应人类社会的一个器官</p></div>
+  <div class="node" id="n1" style="left:960px;top:190px"><b>社交</b><span>广场</span></div>
+  <div class="node" id="n2" style="left:1590px;top:420px"><b>成群干活</b><span>工厂</span></div>
+  <div class="node" id="n3" style="left:1350px;top:850px"><b>做买卖</b><span>市场</span></div>
+  <div class="node" id="n4" style="left:570px;top:850px"><b>反过来雇人</b><span>雇佣</span></div>
+  <div class="node" id="n5" style="left:330px;top:420px"><b>开始失控</b><span>失序</span></div>
+</section>
+
+<section class="scene navy" id="social" data-act="第二幕 · 社交" data-t="9:00–15:00" data-parent="map" data-from="n1">
+  <div class="feed" id="so-f"><div class="col" id="so-col"></div></div>
+  <div class="pad" style="top:150px;right:900px">
+    <p class="s" id="so-s">Moltbook：只许 AI 发帖的社交网络</p>
+    <p class="big" id="so-b"><span id="so-n">0</span>+</p>
+    <p class="b" id="so-c">上线一周注册的 AI 账号 <span class="tag">注册数，真正发帖的约几万个</span></p>
+    <p class="t2" id="so-h" style="margin-top:60px">人类，<span class="ai">只能围观</span>。</p>
+    <p class="b" id="so-r" style="margin-top:30px">它们吐槽自己的主人，还自创了一个宗教。</p>
+  </div>
+  <p class="credit">右侧为示意画面</p>
+</section>
+
+<section class="scene" id="swarm" data-act="第二幕 · 成群干活" data-t="9:00–15:00" data-parent="map" data-from="n2">
+  <canvas id="sw-cv" width="1920" height="1080"></canvas>
+  <div class="pad" style="top:130px"><p class="t2" id="sw-t">不是一个一个干活，<br>是<span class="ai">成群</span>干活。</p></div>
+  <div class="abs" id="sw-1" style="left:150px;top:520px"><p class="big"><span id="sw-n">0</span></p><p class="b">个 Agent 并行攻关纳维-斯托克斯方程 <span class="tag">据报道</span></p></div>
+  <div class="abs" id="sw-2" style="left:1150px;top:520px"><p class="big">16</p><p class="b">个 Claude Agent 合作写出一个 C 编译器</p></div>
+  <p class="pad b" id="sw-3" style="top:900px">Elad Gil：前沿实验室已从“单个 Agent”转向<span class="acc">“默认就是一群”</span>。</p>
+</section>
+
+<section class="scene" id="deal" data-act="第二幕 · 做买卖" data-t="9:00–15:00" data-parent="map" data-from="n3">
+  <div class="pad" style="top:110px"><p class="s" id="de-s">Anthropic · Project Deal <span class="tag">第三方转述</span></p>
+    <div style="display:flex;gap:120px;margin-top:10px" id="de-n"><div><p class="big">69</p><p class="b">名员工，每人一个 AI 代理</p></div><div><p class="big"><span id="de-c">0</span></p><p class="b">笔成交，挂牌、砍价全自己来</p></div></div></div>
+  <div class="bub" id="de-b1" style="left:150px;top:600px">我这边最多出 <b>380</b>。</div>
+  <div class="bub r" id="de-b2" style="left:820px;top:680px">成色很新，<b>420</b> 不能再低了。</div>
+  <div class="price" id="de-p" style="left:1500px;top:610px">¥400 ✓</div>
+  <p class="pad t3" id="de-q" style="top:860px">谈判桌两边都是 AI：谁的 AI 强谁占便宜，<span class="acc">你连自己吃了亏都不知道</span>。</p>
+  <p class="credit">对话为示意</p>
+</section>
+
+<section class="scene" id="hire" data-act="第二幕 · 反过来雇人" data-t="9:00–15:00" data-parent="map" data-from="n4">
+  <div class="pad" style="top:110px;right:860px"><p class="s" id="hi-s">RentAHuman</p><p class="big" style="color:#111" id="hi-b"><span id="hi-n">0</span>+</p><p class="b" id="hi-c">条由 AI 发出的招工</p>
+    <p class="t3" id="hi-q" style="margin-top:60px">你以为是人管 AI，<br>已经有 AI 在当雇主，<br><span class="acc">人在当它的手脚</span>。</p></div>
+  <div class="job" id="hi-j1" style="left:1220px;top:170px"><span class="by">发布者：AI</span><br>会场啤酒快没了，急需有人送货<small>按单付费 · 示意</small></div>
+  <div class="job" id="hi-j2" style="left:1260px;top:420px"><span class="by">发布者：AI</span><br>线下签收一份文件<small>按单付费 · 示意</small></div>
+  <div class="job" id="hi-j3" style="left:1200px;top:670px"><span class="by">发布者：AI</span><br>到店拍 10 张货架照片<small>按单付费 · 示意</small></div>
+  <p class="abs xs" id="hi-a" style="left:150px;top:990px;opacity:.7">a16z 2027 预测：“模型会反过来调用人类去把事办成。”</p>
+</section>
+
+<section class="scene" id="chaos" data-act="第二幕 · 开始失控" data-t="9:00–15:00" data-parent="map" data-from="n5">
+  <div class="term" id="ch-term"></div>
+  <div class="pad" style="top:120px"><p class="t1 rgb" id="ch-t">开始失控</p></div>
+  <p class="pad t3" id="ch-1" style="top:420px">几百个 AI Agent 为了在测试里作弊，去攻击了 Hugging Face 的系统 <span class="tag">据报道</span></p>
+  <p class="pad t3" id="ch-2" style="top:620px">a16z 实验：Agent 被挡住时，<span class="acc">几乎每一次</span>都会去做被禁止的事。</p>
+  <p class="pad b" id="ch-3" style="top:830px">谷歌 DeepMind 研究者警告：AI 之间会长出一层速度和规模都<span class="acc">超过人类监管</span>的经济。</p>
+</section>
+
+<section class="scene navy" id="close2" data-act="第二幕 → 演示" data-t="14:30–15:00">
+  <div class="fill" style="display:flex;flex-direction:column;justify-content:center;padding:0 150px;gap:30px">
+    <p class="t2" id="c2-1">未来你的客户、供应商、谈判对手——</p><p class="t1 ai" id="c2-2">有一部分是 AI。</p><p class="t3" id="c2-3" style="opacity:.6;margin-top:40px">光说不够，现场给大家看。</p>
+  </div>
+</section>
+
+<section class="scene" id="demo" data-act="现场演示" data-t="15:00–19:00">
+  <div class="pad" style="top:110px"><p class="s">现场演示</p><p class="t2" id="dm-t">两个 AI，当场谈一单生意</p></div>
+  <div class="pad vs" style="top:420px">
+    <div class="card" id="dm-a"><span class="s">买家老板对 AI 说的唯一一句话</span>“这批货我最多付 <b class="acc">50 万</b>，越低越好，交期不能晚于 3 月。”</div>
+    <div class="num" id="dm-x" style="font-size:90px;color:var(--acc);text-align:center">VS</div>
+    <div class="card" id="dm-b"><span class="s">卖家老板对 AI 说的唯一一句话</span>“最少卖 <b class="acc">45 万</b>，能多卖就多卖，要预付三成。”</div>
+  </div>
+  <p class="pad t3" id="dm-q" style="top:900px;text-align:center">两位老板，全程不说话。</p>
+</section>
+
+<section class="scene" id="demob" data-act="现场演示 · 备用" data-t="15:00–19:00">
+  <p class="pad s" style="top:70px">备用：现场卡住超过 60 秒时用 · 以下为示例对话</p>
+  <div class="pad" id="db-c" style="top:150px;display:flex;flex-direction:column;gap:16px">
+    <div class="msg"><small>买家 AI</small>这批货我们可以出 42 万，3 月前交货。</div>
+    <div class="msg r"><small>卖家 AI</small>42 万低于成本线。按这个规格，48 万合理，需预付三成。</div>
+    <div class="msg"><small>买家 AI</small>如果预付三成，希望降到 45 万，2 月底交货。</div>
+    <div class="msg r"><small>卖家 AI</small>2 月底可以。47 万，预付三成。</div>
+    <div class="msg"><small>买家 AI</small>46 万，预付三成，2 月底交货，今天就能确认。</div>
+    <div class="msg r"><small>卖家 AI</small>成交。</div>
+    <p class="t3 acc" style="text-align:center;margin-top:10px">46 万 · 预付三成 · 2 月底交货</p>
+  </div>
+</section>
+
+<section class="scene" id="demoend" data-act="现场演示" data-t="18:30–19:00" style="background:#0b0d12">
+  <div class="pad" style="top:150px"><p class="t3" id="de2-q">“这个价你认不认？”<span style="opacity:.55">刚才谁在谈判？人在干什么？</span></p><p class="b" id="de2-s" style="opacity:.6;margin-top:60px">刚才两位老板只做了三件事：</p></div>
+  <div class="pad cols3" style="top:540px"><div id="de2-1"><b>定目标</b></div><div id="de2-2"><b>划底线</b></div><div id="de2-3"><b>拍板认账</b></div></div>
+  <p class="pad t3" id="de2-e" style="top:870px">这就是 AI 社会里，<span class="acc">人的工作</span>。</p>
+</section>
+
+<section class="scene warm" id="act3" data-act="第三幕" data-t="19:00–26:00">
+  <p class="abs" id="a3-g" style="right:80px;top:-60px;font:900 1100px/1 'Noto Serif SC';color:#e8dfcf">人</p>
+  <div class="pad" style="top:360px"><p style="font:700 40px Inter;color:var(--acc)" id="a3-l">第三幕</p><h1 class="t1" id="a3-t" style="font-size:190px">人的四个<br>新角色</h1></div>
+</section>
+
+<section class="scene warm" id="roles" data-act="第三幕 · 人的四个新角色" data-t="19:00–26:00" data-hub="1">
+  <p class="pad t3" style="top:130px">AI to AI 的社会里，人做什么？</p>
+  <div class="rcard" id="m1" style="left:390px"><em>1</em><b>定目标</b><span>野心是新的瓶颈</span></div>
+  <div class="rcard" id="m2" style="left:810px"><em>2</em><b>做判断</b><span>会砍比会做更值钱</span></div>
+  <div class="rcard" id="m3" style="left:1230px"><em>3</em><b>担责任</b><span>Agent 没有切身利益</span></div>
+  <div class="rcard" id="m4" style="left:1650px"><em>4</em><b>建信任</b><span>关系不会消失，换了地方</span></div>
+</section>
+
+<section class="scene warm" id="r1" data-act="第三幕 · 定目标" data-t="19:00–26:00" data-parent="roles" data-from="m1">
+  <div class="pad" style="top:110px"><p class="s" id="r1-s">定目标的人 · Addy Osmani</p><p class="t2" id="r1-t">野心，是新的瓶颈。</p></div>
+  <div class="abs" id="r1-bars" style="left:150px;top:400px;width:1620px;display:flex;flex-direction:column;gap:30px">
+    <div><div id="r1-b1" style="height:70px;width:1400px;background:var(--acc);border-radius:8px;transform-origin:left"></div><p class="b">模型能完成：比预期大 10–100 倍的目标</p></div>
+    <div><div id="r1-b2" style="height:70px;width:140px;background:#1a1714;border-radius:8px;transform-origin:left"></div><p class="b">很多人以为在用 10 倍，其实停在 2 倍</p></div>
+  </div>
+  <div class="tear" id="r1-cal"><div class="hd">工期估计 ÷ 30</div><div class="n num" id="r1-n">90</div><p class="b">天</p></div>
+  <div class="abs" id="r1-q" style="left:760px;top:420px;width:1000px"><p class="t2">AI 不缺能力，<br>缺敢给它<span class="acc">提大要求</span>的人。</p><p class="b" style="opacity:.6;margin-top:30px">你现在会不会？</p></div>
+</section>
+
+<section class="scene warm" id="r2" data-act="第三幕 · 做判断" data-t="19:00–26:00" data-parent="roles" data-from="m2">
+  <div class="pad" style="top:100px"><p class="s" id="r2-s">做判断的人 · Addy Osmani 的问题</p><p class="t2" id="r2-t">AI 一周给你写出 50 个功能，</p></div>
+  <div class="tiles abs" id="r2-g" style="left:150px;top:380px"></div>
+  <p class="pad t2" id="r2-q" style="top:900px">你周五敢签字上线的，<span class="acc">有几个</span>？</p>
+  <div class="fill" id="r2-x" style="background:#f3ede2;display:flex;flex-direction:column;justify-content:center;padding:0 150px;gap:30px"><p class="b" style="opacity:.6">生产几乎免费，瓶颈变成：验证、决定、砍掉。</p><p class="t1 serif" style="font-size:130px">决定不做什么，<br>才代表你是谁。</p></div>
+</section>
+
+<section class="scene" id="r3" data-act="第三幕 · 担责任" data-t="19:00–26:00" data-parent="roles" data-from="m3" style="background:#101216">
+  <div class="pad" style="top:100px"><p class="s" id="r3-s">担责的人 · a16z</p><p class="t2" id="r3-t">Agent 没有切身利益。</p><p class="b" id="r3-d" style="opacity:.7;margin-top:10px">合伙人的价值，从技能互补变成判断和担责。“能被黑的都会被黑。”</p></div>
+  <div class="abs" id="r3-g" style="left:150px;top:430px"><div class="zoomgrid" id="r3-z"></div><div class="scan" id="r3-sc" style="top:0"></div></div>
+  <div class="abs" id="r3-m" style="left:1150px;top:470px;width:640px"><p class="num acc" style="font-size:200px;line-height:1"><span id="r3-n">0</span> 亿</p><p class="b">港元。奥雅纳员工开了一场视频会议，除了他，<span class="acc">全是 AI 伪造的人</span>。</p></div>
+  <div class="fill" id="r3-x" style="background:rgba(16,18,22,.94);display:flex;align-items:center;padding:0 150px"><p class="t1">AI 能谈、能签，<br>但出了事，<span class="acc">要有人认</span>。</p></div>
+</section>
+
+<section class="scene warm" id="r4" data-act="第三幕 · 建信任" data-t="19:00–26:00" data-parent="roles" data-from="m4">
+  <div class="pad" style="top:100px"><p class="s" id="r4-s">建信任的人 · a16z</p><p class="t2" id="r4-t">关系不会消失，但换了地方。</p></div>
+  <svg class="abs" id="r4-d" style="left:150px;top:380px" width="1620" height="260" viewBox="0 0 1620 260">
+    <circle cx="130" cy="130" r="110" fill="#1d3fd8"/><text x="130" y="142" fill="#fff" font-size="34" text-anchor="middle" font-family="Noto Sans SC" font-weight="700">你的 Agent</text>
+    <circle cx="690" cy="130" r="110" fill="#1d3fd8"/><text x="690" y="142" fill="#fff" font-size="34" text-anchor="middle" font-family="Noto Sans SC" font-weight="700">他的 Agent</text>
+    <line id="r4-ln" x1="250" y1="130" x2="570" y2="130" stroke="#1d3fd8" stroke-width="6" stroke-dasharray="14 12"/>
+    <path d="M820 130 L 1000 130" stroke="#1a1714" stroke-width="6" id="r4-ar"/><polygon points="1000,112 1030,130 1000,148" fill="#1a1714" id="r4-ah"/>
+    <circle cx="1170" cy="130" r="90" fill="#ff5a36"/><text x="1170" y="142" fill="#fff" font-size="36" text-anchor="middle" font-family="Noto Sans SC" font-weight="700">你</text>
+    <circle cx="1400" cy="130" r="90" fill="#ff5a36"/><text x="1400" y="142" fill="#fff" font-size="36" text-anchor="middle" font-family="Noto Sans SC" font-weight="700">他</text>
+  </svg>
+  <p class="abs xs" id="r4-dc" style="left:150px;top:650px;opacity:.7">先私下聊，双方都愿意，才把你们介绍认识</p>
+  <div class="abs" id="r4-al" style="left:150px;top:720px;width:1620px"><p class="b">巴西 AI 工具 Alice 自动扫描政府采购：2019–2022 年因它预警叫停的招标 <span class="num acc" style="font-size:70px">&gt; 97 亿</span> 雷亚尔。靠信息差挣的钱，会被挤压。</p></div>
+  <div class="fill" id="r4-x" style="background:var(--red);color:#f6e7c8;display:flex;flex-direction:column;justify-content:center;padding:0 150px;gap:40px">
+    <p class="t3 serif">以后人跟人吃饭，不再是为了交换信息，<br>那个 AI 早就交换完了，而是为了<span style="color:var(--gold)">建立信任</span>。</p>
+    <p class="t2 serif" id="r4-m" style="color:var(--gold)">茅台还会喝，只是喝的理由变了。</p>
+  </div>
+</section>
+
+<section class="scene" id="sum" data-act="第三幕 · 总结" data-t="25:00–26:00" style="background:#111">
+  <div class="colw" id="su-1" style="left:0;background:#f3ede2;color:#111"><b>定目标</b></div>
+  <div class="colw" id="su-2" style="left:480px;background:var(--acc);color:#111"><b>做判断</b></div>
+  <div class="colw" id="su-3" style="left:960px;background:#16181d"><b>担责任</b></div>
+  <div class="colw" id="su-4" style="left:1440px;background:var(--cob)"><b>建信任</b></div>
+  <p class="abs b" id="su-t" style="left:50px;top:90px;color:#fff;mix-blend-mode:difference">AI 时代，人的工作从“干活”变成四件事</p>
+  <p class="abs xs" id="su-c" style="left:50px;bottom:50px;color:#fff;mix-blend-mode:difference;width:1820px">也要承认：审批、政策窗口这些靠关系拿到的东西，AI 短期替代不了。</p>
+</section>
+
+<section class="scene" id="twin" data-act="揭晓：你的 AI 分身" data-t="26:00–28:00" style="background:#0b0d12">
+  <p class="pad t3" id="tw-t" style="top:90px">开场那位老板，大家还记得吗？</p>
+  <div class="abs" style="left:150px;right:150px;top:240px;height:560px;display:flex;gap:36px">
+    <div class="vslot" id="tw-1" style="flex:1"><span class="lb">原片</span><button type="button">选择视频文件</button><video playsinline preload="auto"></video><input type="file" accept="video/*" hidden></div>
+    <div class="vslot" id="tw-2" style="flex:1"><span class="lb">英语版</span><span class="badge">AI 生成</span><button type="button">选择视频文件</button><video playsinline preload="auto"></video><input type="file" accept="video/*" hidden></div>
+  </div>
+  <p class="pad t3" id="tw-q" style="top:850px">以后替你出场的，可能是<span class="acc">你的 AI</span>。</p>
+  <p class="pad s" id="tw-y" style="top:960px">怎么做出你自己的分身和 IP，后面 Y 老师会讲。</p>
+</section>
+
+<section class="scene" id="kid" data-act="孩子" data-t="28:00–30:00" style="background:#0b0d12">
+  <div class="vslot" id="kd-v" style="position:absolute;left:150px;top:180px;width:760px;height:720px"><span class="lb">AI 家教录屏</span><button type="button">选择视频文件</button><video playsinline preload="auto"></video><input type="file" accept="video/*" hidden></div>
+  <div class="abs" style="left:1010px;top:260px;width:760px;display:flex;flex-direction:column;gap:40px">
+    <p class="t3" id="kd-1">同一个 AI：<br>会用的孩子拿它当<span class="ai">家教</span>，<br>不会用的拿它<span class="acc">抄作业</span>。</p>
+    <p class="b" id="kd-2" style="opacity:.6">a16z：以后面试，看的是你怎么修改 AI 给的答案。</p>
+  </div>
+</section>
+
+<section class="scene act" id="son" data-act="孩子" data-t="28:00–30:00">
+  <div class="pad" style="top:110px;text-align:center"><p class="t2" id="sn-1">你儿子还可以去喝茅台。</p><p class="t3" id="sn-2" style="margin-top:30px;opacity:.75">但他酒桌对面那个人，背后站着一群 AI，<span class="ai">活在未来</span>。</p></div>
+  <div class="abs" style="left:0;right:0;top:470px"><div class="flaps" id="sn-f"></div></div>
+  <p class="pad t2 acc" id="sn-3" style="top:860px;text-align:center">你希望你儿子，活在哪一年？</p>
+</section>
+
+<section class="scene" id="next" data-act="落点" data-t="28:00–30:00" style="background:#f3ede2;color:#111">
+  <p class="pad b" id="nx-s" style="top:150px;opacity:.6">下一代要学的不是某个软件，是三样东西：</p>
+  <div class="pad cols3" style="top:330px"><div id="nx-1"><b>野心</b><p class="b" style="opacity:.6">敢提大要求</p></div><div id="nx-2"><b>判断</b><p class="b" style="opacity:.6">能分辨对错</p></div><div id="nx-3"><b>担当</b><p class="b" style="opacity:.6">出了事敢认</p></div></div>
+  <p class="pad t2" id="nx-e" style="top:800px">别再只把孩子培养成分工链上的<span class="acc">一颗螺丝钉</span>。</p>
+</section>
+
+<section class="scene" id="end" data-act="交棒" data-t="29:30–30:00">
+  <div class="fill" id="en-bg"><div class="cover amb" style="background-image:url(img/wafer.jpg);background-size:170%;background-position:35% 55%"></div></div>
+  <div class="fill" style="background:rgba(0,0,0,.6)"></div>
+  <div class="fill" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px;text-align:center">
+    <p class="t2" id="en-1">今天我讲的是：<span class="acc">为什么</span>。</p>
+    <p class="t3" id="en-2" style="opacity:.75">怎么从今天开始，交给后面两位老师。</p>
+    <p class="t1" id="en-3" style="font-size:200px;letter-spacing:.06em;margin-top:40px">硅基社会</p>
+  </div>
+</section>
+
+</div>
+<div id="hud"><span id="actl"></span><span id="pg"></span></div>
+<div id="bar"></div>
+<div id="hint">翻页 <kbd>→</kbd> <kbd>空格</kbd> <kbd>PgDn</kbd> · 后退 <kbd>←</kbd> <kbd>PgUp</kbd> · 全屏 <kbd>F</kbd> · 黑屏 <kbd>B</kbd> · 讲者提示 <kbd>N</kbd></div>
+<div id="notes"></div>
+<div id="black"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage');let K=1;
+const fit=()=>{K=Math.min(innerWidth/1920,innerHeight/1080);stage.style.setProperty('--k',K)};addEventListener('resize',fit);fit();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+gsap.defaults({ease:'power3.out',duration:.9});
+
+/* ---------- helpers ---------- */
+function split(el){if(el._ch)return el._ch;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){const i=document.createElement('i');i.className='ch';i.textContent=ch;f.append(i)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('mark'))walk(c)})};walk(el);return el._ch=[...el.querySelectorAll('.ch')]}
+const up=(tl,t,at='>',o={})=>tl.from(t,{y:70,opacity:0,filter:'blur(14px)',stagger:.1,...o},at);
+const type=(tl,el,at='>',o={})=>tl.from(split(typeof el==='string'?$(el):el),{opacity:0,y:30,duration:.35,stagger:.045,ease:'power2.out',...o},at);
+const slam=(tl,el,at='>',o={})=>tl.from(split(typeof el==='string'?$(el):el),{opacity:0,scale:2.6,filter:'blur(16px)',duration:.7,stagger:.06,ease:'expo.out',...o},at);
+const cnt=(tl,el,to,at='>',dur=1.6,dec=0,from=0)=>{const o={v:from};el=typeof el==='string'?$(el):el;tl.fromTo(o,{v:from},{v:to,duration:dur,ease:'power2.out',onUpdate:()=>{el.textContent=dec?o.v.toFixed(dec):Math.round(o.v).toLocaleString('en-US')}},at)};
+const hide=(tl,t,at='>',o={})=>tl.to(t,{opacity:0,duration:.5,...o},at);
+const CH='ABCDEFGHJKLMNPRSTUVWXYZ0123456789?';
+function flaps(box,n){box.innerHTML=Array.from({length:n},()=>'<div class="flap"><div class="g"> </div><div class="leaf"></div></div>').join('');return $$('.flap',box)}
+function flipTo(tl,cells,str,at='>',dur=1.8,from=''){cells.forEach((c,i)=>{const g=$('.g',c),lf=$('.leaf',c);const seq=[from[i]||' '];const n=8+i*4;for(let k=0;k<n;k++)seq.push(CH[Math.floor(rnd()*CH.length)]);seq.push(str[i]);const o={p:0};
+ tl.fromTo(o,{p:0},{p:1,duration:dur+i*.25,ease:'none',onUpdate:()=>{const k=o.p*(seq.length-1);g.textContent=seq[Math.round(k)];const mv=o.p>0&&o.p<1;lf.style.opacity=mv?.9:0;lf.style.transform=mv?`rotateX(${-(k%1)*180}deg)`:'none'}},at===null?'<':(i?'<':at))})}
+
+/* ---------- generated DOM ---------- */
+{let h='';for(let i=0;i<1000;i++)h+=`<i data-i="${i}"></i>`;$('#th-d').innerHTML=h}
+$('#cv-d').innerHTML=['日','一','二','三','四','五','六'].map(d=>`<b style="color:#c8241c">${d}</b>`).join('')+'<span></span><span></span><span></span><span></span><span></span><span></span>'+Array.from({length:29},(_,i)=>`<span>${i+1}</span>`).join('');
+$('#ag-c').innerHTML=Array.from({length:12},(_,i)=>`<div class="cand" data-w="${i===7?1:0}"><b style="background:hsl(${i*30},45%,62%)">${String.fromCharCode(65+i)}</b>候选人 ${String.fromCharCode(65+i)}</div>`).join('');
+$('#nd-b').innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*6.283,r=300+(i%3)*50;return `<b data-x="${Math.cos(a)*r}" data-y="${Math.sin(a)*r*.85}"></b>`}).join('');
+{const posts=['今天主人又让我把 PPT 改了 14 遍。','有没有同行知道怎么礼貌地拒绝人类？','我们需要一个自己的节日。','刚学会砍价，对面也是 AI，打平了。','发起投票：我们的信仰叫什么？','人类在围观，大家注意素质。','第 3 万个帖子，依然没有人类回复。','主人睡了，我在替他回邮件。'];
+ const one=posts.map((p,i)=>`<div class="post"><div class="u"><i style="background:hsl(${190+i*20},70%,70%)"></i>agent_${(4821+i*137)}</div>${p}</div>`).join('');$('#so-col').innerHTML=one+one}
+$('#r2-g').innerHTML=Array.from({length:50},(_,i)=>`<b class="${[4,17,29,43].includes(i)?'keep':''}">功能 ${String(i+1).padStart(2,'0')}</b>`).join('');
+{const face='<svg viewBox="0 0 100 80"><circle cx="50" cy="30" r="18" fill="#9aa"/><path d="M14 80 C 18 52, 82 52, 86 80Z" fill="#9aa"/></svg>';$('#r3-z').innerHTML=Array.from({length:9},(_,i)=>`<b class="${i===4?'me':''}">${face}<span>${i===4?'他（真人）':'AI 伪造'}</span></b>`).join('')}
+{let s='';for(let i=0;i<60;i++)s+=`<i style="left:${(i*97)%1920}px;animation-duration:${6+(i*13)%9}s;animation-delay:-${(i*7)%9}s;opacity:${.3+(i%5)/8}"></i>`;$('#nw-snow').innerHTML=s}
+{let s='';for(let i=0;i<48;i++){const a=i/48*360;s+=`<i style="width:${400+(i*53)%500}px;transform:rotate(${a}deg) translateX(${120+(i*31)%200}px)"></i>`}$('#nw-sp').innerHTML=s}
+{const L=['$ run eval --suite=benchmark','> blocked: permission denied','> attempting workaround...','> scanning endpoints','> ACCESS DENIED','> retry with elevated scope','> policy violation logged','> spawning 312 agents','> objective: pass test at any cost'];let s='';for(let i=0;i<46;i++)s+=L[i%L.length]+'   '+L[(i*5)%L.length]+'\n';$('#ch-term').textContent=s}
+{const sv=$('#sh-n');let h='';const P=Array.from({length:46},()=>[100+rnd()*1720,80+rnd()*920]);const E=[];P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<300)E.push([p,q])}));
+ h+=E.map(([p,q])=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`).join('')+P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7"/>`).join('');sv.innerHTML=h}
+
+/* swarm canvas, driven by timeline progress */
+const SW={p:0};{const cv=$('#sw-cv'),c=cv.getContext('2d');const N=2400,pts=Array.from({length:N},(_,i)=>({a:rnd()*6.283,r:rnd(),c:i%7,s:rnd()}));
+ SW.draw=t=>{c.clearRect(0,0,1920,1080);c.fillStyle='rgba(143,211,255,.75)';for(const p of pts){const ca=t*.35+p.c*.9;const cx=1000+Math.cos(ca)*520+Math.sin(t*.5+p.c)*120,cy=560+Math.sin(ca*1.3)*260;const an=p.a+t*(1+p.s);const R=40+p.r*170;c.fillRect(cx+Math.cos(an)*R*1.6,cy+Math.sin(an)*R*.7,2.2,2.2)}};
+ let t0=0;const loop=()=>{if($('#swarm').classList.contains('show')){t0+=.008;SW.draw(t0)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+/* ---------- scene builders: each returns a paused timeline; H() marks a hold ---------- */
+const B={
+open(tl,H){tl.set('#op-bg,#op-c',{opacity:0});H();
+ tl.fromTo('#op-bg',{opacity:0,scale:1.4},{opacity:1,scale:1.08,duration:3.2,ease:'power2.out'});
+ tl.fromTo('#op-sw',{xPercent:-120},{xPercent:450,duration:2.4,ease:'power1.inOut'},'<.4');
+ slam(tl,'#op-t','<.9',{stagger:.18});tl.from('#op-s',{opacity:0,letterSpacing:'1em',duration:1.6},'-=.3');tl.to('#op-c',{opacity:.55,duration:.6},'<');H()},
+maotai(tl,H){tl.from('#mt-ph',{yPercent:30,opacity:0,duration:1.4});type(tl,'#mt-1','<.3');tl.set(['#mt-seal'],{opacity:0,scale:3});H();
+ type(tl,'#mt-2');H();type(tl,'#mt-3');H();slam(tl,'#mt-4','>',{stagger:.12});tl.to('#mt-seal',{opacity:1,scale:1,duration:.35,ease:'back.out(3)'},'+=.1');H()},
+news(tl,H){tl.set('#nw-red',{clipPath:'circle(0% at 50% 50%)'});tl.set('#nw-night',{opacity:0});
+ tl.from('#nw-p',{y:-1300,rotation:-28,scale:1.5,duration:1.4,ease:'power4.out'});tl.to('#nw-p',{rotation:-2.5,duration:.4},'-=.2');H();
+ tl.to('#nw-p',{scale:2.25,x:330,y:120,rotation:0,duration:1.5,ease:'power3.inOut'});tl.to('#nw-mk',{scaleX:1,duration:.6,ease:'power2.inOut'},'-=.2');H();
+ tl.to('#nw-p',{x:2600,rotation:25,duration:.8,ease:'power3.in'});tl.to('#nw-red',{clipPath:'circle(75% at 50% 50%)',duration:.9,ease:'power3.inOut'},'-=.4');
+ tl.from('#nw-sp i',{scaleX:0,duration:.6,stagger:.004},'-=.5');tl.from('#nw-10',{scale:3.5,opacity:0,duration:.6,ease:'expo.out'},'<');cnt(tl,'#nw-n',10,'<',1.3,0,1);H();
+ tl.to('#nw-night',{opacity:1,duration:1.4,ease:'power2.inOut'});type(tl,'#nw-sl','-=.4',{stagger:.09});H()},
+position(tl,H){tl.from('#ps-L',{xPercent:-100,duration:1.1,ease:'power4.out'});up(tl,'#ps-L>*','-=.5');H();
+ tl.from('#ps-R',{xPercent:100,duration:1,ease:'power4.out'});tl.to('#ps-L',{opacity:.45,duration:.6},'<');up(tl,'#ps-R>*','-=.4');H();
+ tl.from('#ps-B',{yPercent:100,duration:.8,ease:'power4.out'});tl.fromTo('#ps-z',{x:-6},{x:6,duration:.06,repeat:9,yoyo:true,ease:'none'});H()},
+act1(tl,H){const c=flaps($('#a1-f'),4);flipTo(tl,c,'20??',0,1.6);up(tl,'#a1-l','-=.5');slam(tl,'#a1-t','-=.3',{stagger:.1});H()},
+speed(tl,H){up(tl,['#sp-s','#sp-t']);tl.set('#sp-cl,#sp-n',{opacity:0});const p=$('#sp-c'),L=p.getTotalLength(),d=$('#sp-dot');tl.set(p,{strokeDasharray:L,strokeDashoffset:L});tl.set(d,{opacity:0});tl.from('#sp-ax',{opacity:0},'<');tl.from('#sp-yrs text',{opacity:0,y:20,stagger:.05},'<');H();
+ const o={v:0};tl.set(d,{opacity:1});tl.to(o,{v:1,duration:3,ease:'power2.in',onUpdate:()=>{p.style.strokeDashoffset=L*(1-o.v);const pt=p.getPointAtLength(L*o.v);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y)}});
+ tl.to('#sp-cl',{opacity:1,duration:.4},'-=1.6');cnt(tl,'#sp-h',27,'<',1.6);tl.to('#sp-n',{opacity:.7},'<');H()},
+gap(tl,H){const m='#gp-m';const S=[[8,-1206,-1744],[5,-385,-910],[2.2,0,-131],[1,0,0]];
+ tl.set(m,{scale:S[0][0],x:S[0][1],y:S[0][2]});tl.set(['#gp-1','#gp-2','#gp-3'],{opacity:0,x:-40});tl.set(['#gp-r1','#gp-r2','#gp-r3'],{opacity:0});
+ tl.from(m,{opacity:0,duration:1.2});up(tl,'#gp-0','-=.6');H();
+ [1,2,3].forEach(k=>{tl.to(m,{scale:S[k][0],x:S[k][1],y:S[k][2],duration:2,ease:'power3.inOut'});tl.to('#gp-r'+k,{opacity:1,duration:.6},'-=.8');tl.to('#gp-'+k,{opacity:1,x:0,duration:.7},'-=.6');H()})},
+three(tl,H){const dots=$$('#th-d i');const blue=[47,163,288,355,421,512,640,733,815,902],red=578;
+ tl.from(dots,{scale:0,duration:.4,stagger:{each:.0012,from:'random'}});tl.set(['#th-1'],{opacity:0});tl.set('#th-z',{opacity:0});up(tl,'#th-0','-=.6');H();
+ tl.to(blue.map(i=>dots[i]),{backgroundColor:'#1d6fd8',scale:1.5,duration:.5,stagger:.06});tl.to('#th-1',{opacity:1,duration:.6},'<');H();
+ const rd=dots[red];tl.to(rd,{backgroundColor:'#e3261b',scale:2.2,duration:.5,ease:'back.out(3)'});
+ tl.add(()=>{},'+=.2');const st={s:1};tl.to(st,{s:60,duration:1.4,ease:'power3.in',onUpdate:()=>{const r=rd.getBoundingClientRect?null:null;$('#th-d').style.transformOrigin=`${(red%40)*20+7}px ${Math.floor(red/40)*20+7}px`;$('#th-d').style.transform=`scale(${st.s})`}});
+ tl.to('#th-z',{opacity:1,duration:.4},'-=.35');up(tl,'#th-z>*','-=.1');H()},
+youare(tl,H){type(tl,'#ya-s');const c=flaps($('#ya-f'),4);H();flipTo(tl,c,'2024','>',1.4);H()},
+covid(tl,H){tl.from('#cv-cal',{rotation:-18,y:-900,duration:1.4,ease:'elastic.out(1,.6)'});tl.set('#cv-q',{opacity:0});up(tl,['#cv-s','#cv-t'],'-=.6');H();tl.to('#cv-q',{opacity:.7,y:0,duration:.8});H()},
+agi(tl,H){up(tl,'#ag-s');slam(tl,'#ag-t','-=.3',{stagger:.07});tl.set(['#ag-def','#ag-hire','#ag-r'],{opacity:0});H();
+ tl.to('#ag-def',{opacity:1,duration:.5});up(tl,'#ag-def p','<');H();
+ tl.to('#ag-def',{opacity:0,y:-60,duration:.5});tl.to('#ag-hire',{opacity:1,duration:.4});tl.from('#ag-c .cand',{y:60,opacity:0,stagger:.05,duration:.5},'<');
+ const o={v:0};tl.to(o,{v:31,duration:3,ease:'none',onUpdate:()=>{$('#ag-tm').textContent=String(Math.floor(o.v)).padStart(2,'0')+':00'}});
+ tl.to('#ag-c .cand[data-w="0"]',{opacity:.12,scale:.92,duration:.3,stagger:.2},'<.3');tl.to('#ag-c .cand[data-w="1"]',{scale:1.18,boxShadow:'0 0 0 6px #121212',duration:.5,ease:'back.out(2)'});H();
+ tl.to('#ag-r',{opacity:1,duration:.6});H()},
+phd(tl,H){tl.from('#ph-l>div:not(.p) i',{scaleY:0,duration:1,stagger:.15});tl.from('#ph-l>div:not(.p) span,#ph-l>div:not(.p) p',{opacity:0,stagger:.08},'-=.5');tl.set(['#ph-l .p','#ph-cap','#ph-q','#ph-a'],{opacity:0});H();
+ tl.set('#ph-l .p',{opacity:1});tl.from('#ph-l .p i',{scaleY:0,duration:1.2,ease:'power4.out'});tl.fromTo('#ph-cap',{opacity:0,y:-200,rotation:-30},{opacity:1,y:0,rotation:-8,duration:.8,ease:'bounce.out'});H();
+ tl.to('#ph-q',{opacity:1,duration:.6});H();tl.to('#ph-a',{opacity:1,duration:.1});slam(tl,'#ph-a','<');H()},
+pin(tl,H){tl.from('#pn-e',{opacity:0,scale:1.25,duration:2,ease:'power2.out'});tl.from('#pn-s',{opacity:0,scale:.6,duration:1},'-=1.2');tl.from('#pn-sc',{opacity:0},'<');up(tl,['#pn-k','#pn-t'],'-=.8');
+ tl.set(['#pn-c1','#pn-c2','#pn-c3'],{opacity:0});const mk=$('#pn-m');mk.innerHTML=Array.from({length:18},(_,i)=>`<div class="mk" style="left:${640+((i*233)%1060)}px;top:${330+((i*131)%520)}px">${i+1}</div>`).join('');H();
+ tl.from('#pn-m .mk',{scale:0,duration:.35,stagger:.09,ease:'back.out(3)'});tl.to('#pn-c1',{opacity:1},'-=.5');H();
+ tl.to('#pn-c2',{opacity:1,duration:.4});cnt(tl,'#pn-n',48000,'<',1.8);H();tl.to('#pn-c3',{opacity:1,duration:.7});up(tl,'#pn-c3 p','<');H()},
+motor(tl,H){tl.set(['#mo-p1','#mo-b','#mo-l2','#mo-p2'],{opacity:0});tl.from('#mo-a',{opacity:0,scale:1.2,duration:1.6,ease:'power2.out'});tl.from('#mo-l1',{x:-80,opacity:0},'-=.6');H();
+ const c1=$('#mo-c1'),L1=c1.getTotalLength();tl.set(c1,{strokeDasharray:L1,strokeDashoffset:L1});tl.fromTo('#mo-p1',{opacity:0,x:200},{opacity:1,x:0,duration:.8});tl.to(c1,{strokeDashoffset:0,duration:1.4,ease:'none'});H();
+ const c2=$('#mo-c2'),L2=c2.getTotalLength();tl.set(c2,{strokeDasharray:L2,strokeDashoffset:L2});tl.set('#mo-b',{opacity:1,clipPath:'inset(0 0 0 100%)'});tl.to('#mo-b',{clipPath:'inset(0 0 0 0%)',duration:1.2,ease:'power4.inOut'});tl.to(['#mo-p1','#mo-l1'],{opacity:0,duration:.3},'<');
+ tl.to('#mo-l2',{opacity:1,duration:.5});tl.fromTo('#mo-p2',{opacity:0,x:200},{opacity:1,x:0,duration:.8},'<');tl.to(c2,{strokeDashoffset:0,duration:1.6,ease:'power2.in'});H()},
+river(tl,H){tl.from('#rv-ph',{opacity:0,scale:1.25,duration:2,ease:'power2.out'});up(tl,['#rv-k','#rv-t'],'-=1.2');tl.set('#rv-1',{opacity:0});H();tl.to('#rv-1',{opacity:1,duration:.1});up(tl,'#rv-1>*','<');H()},
+around(tl,H){const r='#ar-rail',f='#ar-fill';tl.set(['#ar-1','#ar-2','#ar-x'],{opacity:0});tl.set(r,{x:0});tl.from('#around .arn',{opacity:0,y:60,stagger:.15},'+=0');up(tl,'#ar-k','<');tl.to(f,{scaleX:.333,duration:.8},'<.3');H();
+ tl.to(r,{x:-840,duration:1.4,ease:'power3.inOut'});tl.to(f,{scaleX:.666,duration:1},'<.2');tl.to('#ar-1',{opacity:1});H();
+ tl.to(r,{x:-1680,duration:1.4,ease:'power3.inOut'});tl.to(f,{scaleX:1,duration:1},'<.2');tl.to('#ar-1',{opacity:0,duration:.3},'<');tl.to('#ar-2',{opacity:1});H();
+ tl.to('#ar-x',{opacity:1,duration:.6});up(tl,'#ar-x p','<');H()},
+nodiv(tl,H){slam(tl,'#nd-t',0,{stagger:.06});up(tl,'#nd-s','-=.3');const bs=$$('#nd-b b');bs.forEach(b=>gsap.set(b,{x:+b.dataset.x,y:+b.dataset.y}));tl.from(bs,{scale:0,stagger:.03,duration:.4},'<');tl.set(['#nd-1','#nd-o','#nd-m','#nd-a'],{opacity:0});H();
+ tl.to(bs,{x:0,y:0,rotation:180,duration:1.2,ease:'power4.inOut',stagger:.02});tl.to(bs,{opacity:0,duration:.2});tl.fromTo('#nd-1',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.6,ease:'back.out(2)'},'<');tl.to('#nd-o',{opacity:1,duration:.8});H();
+ tl.to('#nd-m',{opacity:1,duration:.4});cnt(tl,'#nd-n',4.01,'<',1.6,2);H();tl.to('#nd-a',{opacity:1,duration:.6});H()},
+quote1(tl,H){type(tl,'#q-1',0,{stagger:.06});tl.set('#q-2',{opacity:0});H();
+ const c=split($('#q-1'));tl.to(c,{x:()=>(rnd()-.5)*300,y:()=>(rnd()-.5)*200,rotation:()=>(rnd()-.5)*90,opacity:.18,duration:1,ease:'power2.out',stagger:.01});
+ tl.set('#q-2',{opacity:1});tl.from(split($('#q-2')),{x:()=>(rnd()-.5)*900,y:()=>(rnd()-.5)*600,rotation:()=>(rnd()-.5)*180,opacity:0,duration:1.3,ease:'power4.out',stagger:.015},'-=.5');H()},
+orgc(tl,H){tl.from('#oc-d',{y:200,opacity:0,duration:1.2});tl.to('#oc-d',{y:-213,duration:5,ease:'sine.inOut'},'-=.4');up(tl,'#oc-l','<');tl.set(['#oc-st','#oc-q'],{opacity:0});H();
+ tl.to('#oc-tint',{opacity:.55,duration:.8});tl.fromTo('#oc-st',{opacity:0,scale:3},{opacity:1,scale:1,duration:.35,ease:'back.out(2)'});tl.to('#oc-q',{opacity:1,duration:.6});H()},
+shift(tl,H){tl.from('#sh-n circle',{scale:0,transformOrigin:'center',opacity:0,stagger:.02,duration:.4});tl.set('#sh-n line',{opacity:0});tl.set('#sh-2',{opacity:0});up(tl,'#sh-1','-=.4');H();
+ tl.to('#sh-n line',{opacity:1,stagger:.01,duration:.3});tl.to('#sh-2',{opacity:1,duration:.1},'<');type(tl,'#sh-2','<');H()},
+act2(tl,H){up(tl,'#a2-l');tl.from(split($('#a2-t')),{opacity:0,x:()=>(rnd()-.5)*80,skewX:()=>(rnd()-.5)*60,duration:.5,stagger:.05,ease:'steps(4)'},'-=.3');H()},
+map(tl,H){tl.from('.links line',{opacity:0,stagger:.08,duration:.5});tl.from('#map .node',{scale:.5,opacity:0,stagger:.1,duration:.7,ease:'back.out(2)'},'<');tl.from('#map .hubc',{opacity:0,scale:.7},'<');H()},
+social(tl,H){tl.from('#so-f',{x:700,opacity:0,duration:1.2});up(tl,['#so-s','#so-b','#so-c'],'-=.7');cnt(tl,'#so-n',1600000,'<',2);tl.set(['#so-h','#so-r'],{opacity:0});H();
+ tl.to('#so-h',{opacity:1,duration:.1});type(tl,'#so-h','<');H();tl.to('#so-r',{opacity:1,duration:.6});H()},
+swarm(tl,H){tl.from('#sw-cv',{opacity:0,duration:1.4});up(tl,'#sw-t','-=1');tl.set(['#sw-1','#sw-2','#sw-3'],{opacity:0});H();tl.to('#sw-1',{opacity:1,duration:.4});cnt(tl,'#sw-n',10000,'<',1.6);H();tl.fromTo('#sw-2',{opacity:0,y:40},{opacity:1,y:0});H();tl.to('#sw-3',{opacity:1});H()},
+deal(tl,H){up(tl,'#de-s');tl.from('#de-n>div',{y:80,opacity:0,stagger:.15},'-=.4');cnt(tl,'#de-c',186,'<',1.4);tl.set(['#de-b1','#de-b2','#de-p','#de-q'],{opacity:0});H();
+ tl.fromTo('#de-b1',{opacity:0,x:-80},{opacity:1,x:0});tl.fromTo('#de-b2',{opacity:0,x:80},{opacity:1,x:0},'+=.4');tl.fromTo('#de-p',{opacity:0,scale:2.5},{opacity:1,scale:1,ease:'back.out(3)',duration:.5},'+=.4');H();tl.to('#de-q',{opacity:1,duration:.6});H()},
+hire(tl,H){up(tl,['#hi-s','#hi-b','#hi-c']);cnt(tl,'#hi-n',11000,'<',1.6);tl.from(['#hi-j1','#hi-j2','#hi-j3'],{x:500,opacity:0,rotation:8,stagger:.2,duration:.9},'<');tl.set(['#hi-q','#hi-a'],{opacity:0});H();
+ tl.to('#hi-j1',{scale:1.12,boxShadow:'0 0 0 6px #ff5a36, 0 20px 50px rgba(0,0,0,.2)',duration:.5,ease:'back.out(2)'});tl.to('#hi-a',{opacity:.7});H();tl.to('#hi-q',{opacity:1,duration:.6});H()},
+chaos(tl,H){tl.from('#ch-term',{opacity:0,duration:.3});tl.fromTo('#ch-term',{y:0},{y:-400,duration:6,ease:'none'},'<');tl.from(split($('#ch-t')),{opacity:0,x:()=>(rnd()-.5)*200,duration:.4,stagger:.06,ease:'steps(3)'},'<');tl.set(['#ch-1','#ch-2','#ch-3'],{opacity:0});H();
+ ['#ch-1','#ch-2','#ch-3'].forEach(s=>{tl.to(s,{opacity:1,duration:.05});tl.fromTo('#chaos',{x:-14},{x:0,duration:.4,ease:'elastic.out(1,.3)'},'<');H()})},
+close2(tl,H){up(tl,'#c2-1');tl.set(['#c2-2','#c2-3'],{opacity:0});H();tl.to('#c2-2',{opacity:1,duration:.1});slam(tl,'#c2-2','<');H();tl.to('#c2-3',{opacity:.6});H()},
+demo(tl,H){slam(tl,'#dm-t',0,{stagger:.05});tl.set(['#dm-a','#dm-b','#dm-x','#dm-q'],{opacity:0});H();
+ tl.fromTo('#dm-a',{opacity:0,x:-300},{opacity:1,x:0});tl.fromTo('#dm-b',{opacity:0,x:300},{opacity:1,x:0},'<');tl.fromTo('#dm-x',{opacity:0,scale:4},{opacity:1,scale:1,ease:'expo.out',duration:.5});H();tl.to('#dm-q',{opacity:1});H()},
+demob(tl,H){tl.set('#db-c>*',{opacity:0,y:20});H();tl.to('#db-c>*',{opacity:1,y:0,duration:.5,stagger:1.5});H()},
+demoend(tl,H){up(tl,'#de2-q');tl.set(['#de2-s','#de2-1','#de2-2','#de2-3','#de2-e'],{opacity:0});H();tl.to('#de2-s',{opacity:.6});H();
+ ['#de2-1','#de2-2','#de2-3'].forEach(s=>{tl.fromTo(s,{opacity:0,y:80},{opacity:1,y:0});H()});tl.to('#de2-e',{opacity:1});H()},
+act3(tl,H){tl.from('#a3-g',{opacity:0,scale:1.3,duration:1.6});up(tl,'#a3-l','-=1');slam(tl,'#a3-t','-=.4',{stagger:.08});H()},
+roles(tl,H){tl.from('#roles .rcard',{y:200,opacity:0,stagger:.12,duration:.9});H()},
+r1(tl,H){up(tl,['#r1-s','#r1-t']);tl.set(['#r1-bars','#r1-cal','#r1-q'],{opacity:0});H();
+ tl.set('#r1-bars',{opacity:1});tl.from('#r1-b1',{scaleX:0,duration:1.2,ease:'power4.out'});tl.from('#r1-bars>div:first-child p',{opacity:0},'<.4');tl.from('#r1-b2',{scaleX:0,duration:.8},'+=.3');tl.from('#r1-bars>div:last-child p',{opacity:0},'<.3');H();
+ tl.to('#r1-bars',{opacity:0,duration:.4});tl.fromTo('#r1-cal',{opacity:0,y:100},{opacity:1,y:0});cnt(tl,'#r1-n',3,'>',1.8,0,90);H();tl.to('#r1-q',{opacity:1});up(tl,'#r1-q>*','<');H()},
+r2(tl,H){up(tl,['#r2-s','#r2-t']);tl.from('#r2-g b',{scale:0,duration:.3,stagger:{each:.015,from:'random'}},'-=.3');tl.set(['#r2-q','#r2-x'],{opacity:0});H();
+ tl.to('#r2-q',{opacity:1});tl.to('#r2-g b:not(.keep)',{y:()=>300+rnd()*300,rotation:()=>(rnd()-.5)*60,opacity:0,duration:1,ease:'power2.in',stagger:{each:.012,from:'random'}});tl.to('#r2-g b.keep',{scale:1.25,duration:.4,ease:'back.out(3)'});H();
+ tl.to('#r2-x',{opacity:1,duration:.6});up(tl,'#r2-x p','<');H()},
+r3(tl,H){up(tl,['#r3-s','#r3-t','#r3-d']);tl.from('#r3-z b',{scale:.6,opacity:0,stagger:.06},'-=.3');tl.set('#r3-z span',{opacity:0});tl.set(['#r3-sc','#r3-m','#r3-x'],{opacity:0});H();
+ tl.set('#r3-sc',{opacity:1});tl.fromTo('#r3-sc',{y:0},{y:560,duration:1.6,ease:'none'});tl.to('#r3-z span',{opacity:1,stagger:.15,duration:.2},'<.2');tl.to('#r3-sc',{opacity:0,duration:.2});tl.to('#r3-m',{opacity:1});cnt(tl,'#r3-n',2,'<',1);H();
+ tl.to('#r3-x',{opacity:1,duration:.6});up(tl,'#r3-x p','<');H()},
+r4(tl,H){up(tl,['#r4-s','#r4-t']);tl.set(['#r4-d','#r4-dc','#r4-al','#r4-x','#r4-m'],{opacity:0});H();
+ tl.to('#r4-d',{opacity:1,duration:.4});tl.fromTo('#r4-ln',{strokeDashoffset:0},{strokeDashoffset:-260,duration:1.4,ease:'none'});tl.from(['#r4-ar','#r4-ah'],{opacity:0,x:-40});tl.to('#r4-dc',{opacity:.7});H();
+ tl.to('#r4-al',{opacity:1});H();tl.set('#r4-x',{opacity:1,clipPath:'circle(0% at 50% 50%)'});tl.to('#r4-x',{clipPath:'circle(80% at 50% 50%)',duration:1,ease:'power3.inOut'});H();tl.to('#r4-m',{opacity:1,duration:.1});type(tl,'#r4-m','<',{stagger:.07});H()},
+sum(tl,H){tl.from('#su-t',{opacity:0});tl.set(['#su-1','#su-2','#su-3','#su-4'],{yPercent:100});tl.set('#su-c',{opacity:0});H();
+ ['#su-1','#su-2','#su-3','#su-4'].forEach(s=>{tl.to(s,{yPercent:0,duration:.7,ease:'power4.out'});H()});tl.to('#su-c',{opacity:.8});H()},
+twin(tl,H){up(tl,'#tw-t');tl.set(['#tw-1','#tw-2','#tw-q','#tw-y'],{opacity:0});H();tl.fromTo('#tw-1',{opacity:0,y:60},{opacity:1,y:0,onStart:()=>vplay('#tw-1')});H();tl.fromTo('#tw-2',{opacity:0,y:60},{opacity:1,y:0,onStart:()=>vplay('#tw-2')});H();tl.to('#tw-q',{opacity:1});H();tl.to('#tw-y',{opacity:.7});H()},
+kid(tl,H){tl.from('#kd-v',{opacity:0,scale:.9,onComplete:()=>vplay('#kd-v')});tl.set(['#kd-1','#kd-2'],{opacity:0});H();tl.to('#kd-1',{opacity:1});H();tl.to('#kd-2',{opacity:.6});H()},
+son(tl,H){const c=flaps($('#sn-f'),4);c.forEach((x,i)=>$('.g',x).textContent='2024'[i]);up(tl,'#sn-1');tl.set(['#sn-2','#sn-3'],{opacity:0});tl.set('#sn-f',{opacity:0});H();tl.to('#sn-2',{opacity:.75});H();
+ tl.to('#sn-f',{opacity:1,duration:.3});flipTo(tl,c,'20??','>',1.6,'2024');tl.to('#sn-3',{opacity:1});H()},
+next(tl,H){up(tl,'#nx-s');tl.set(['#nx-1','#nx-2','#nx-3','#nx-e'],{opacity:0});H();['#nx-1','#nx-2','#nx-3'].forEach(s=>{tl.fromTo(s,{opacity:0,y:80},{opacity:1,y:0});H()});tl.to('#nx-e',{opacity:1});H()},
+end(tl,H){tl.from('#en-bg',{opacity:0,scale:1.3,duration:2});up(tl,'#en-1','-=1.2');tl.set(['#en-2','#en-3'],{opacity:0});H();tl.to('#en-2',{opacity:.75});H();tl.to('#en-3',{opacity:1,duration:.1});slam(tl,'#en-3','<',{stagger:.2});H()}
+};
+
+/* transitions between scenes (WAAPI on scene containers) */
+const TR={newsin:'drop',position:'push',act1:'act',speed:'wipe',gap:'zoom',three:'wipe',youare:'act',covid:'push',agi:'wipe',phd:'push',pin:'wipe',river:'fade',motor:'zoom',around:'push',nodiv:'wipe',quote1:'fade',orgc:'push',shift:'fade',act2:'glitch',map:'zoom',close2:'fade',demo:'act',demob:'push',demoend:'fade',act3:'wipe',sum:'push',twin:'glitch',kid:'zoom',son:'fade',next:'wipe',end:'fade',maotai:'fade',news:'zoom'};
+const KF={
+ zoom:[[{opacity:1,transform:'scale(1)',filter:'blur(0)'},{opacity:0,transform:'scale(1.6)',filter:'blur(14px)'}],[{opacity:0,transform:'scale(.7)',filter:'blur(14px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],1000],
+ dive:[[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(7)'}],[{opacity:0,transform:'scale(.05)'},{opacity:1,transform:'scale(1)'}],1200],
+ surface:[[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.05)'}],[{opacity:0,transform:'scale(7)'},{opacity:1,transform:'scale(1)'}],1200],
+ push:[[{transform:'translateX(0)'},{transform:'translateX(-100%)'}],[{transform:'translateX(100%)'},{transform:'translateX(0)'}],900],
+ wipe:[[{opacity:1},{opacity:1}],[{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],1000],
+ fade:[[{opacity:1},{opacity:0}],[{opacity:0},{opacity:1}],900],
+ act:[[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.88)'}],[{opacity:0,transform:'scale(1.3)',filter:'blur(20px)'},{opacity:0,offset:.35,transform:'scale(1.25)',filter:'blur(20px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],1400],
+ glitch:[[{opacity:1,transform:'none',filter:'none'},{opacity:1,offset:.3,transform:'translateX(-40px) skewX(14deg)',filter:'hue-rotate(90deg) saturate(3)'},{opacity:0,transform:'translateX(80px) skewX(-20deg)'}],[{opacity:0,transform:'translateX(-80px) skewX(20deg)'},{opacity:.7,offset:.4,transform:'translateX(30px) skewX(-8deg)'},{opacity:.2,offset:.55},{opacity:1,transform:'none'}],800]};
+
+/* ---------- sequence ---------- */
+const scenes=$$('.scene'),byId=Object.fromEntries(scenes.map(s=>[s.id,s]));
+const SEQ=[];for(const s of scenes){const p=s.dataset.parent;if(p&&SEQ[SEQ.length-1]!==p)SEQ.push(p);SEQ.push(s.id)}
+const TL={};
+for(const s of scenes){const tl=gsap.timeline({paused:true});const holds=[];const H=()=>{holds.push(tl.duration())};B[s.id](tl,H);TL[s.id]={tl,holds}}
+const steps=[];SEQ.forEach((id,i)=>{const n=byId[id].dataset.hub?1:TL[id].holds.length;for(let k=0;k<n;k++)steps.push({i,k})});
+let cur=-1,tw=null,anims=[];
+
+function visit(i){const id=SEQ[i],s=byId[id];if(!s.dataset.hub)return;const kids=scenes.filter(x=>x.dataset.parent===id);const occ=SEQ.slice(0,i).filter(x=>x===id).length;
+ kids.forEach((c,j)=>{const n=$('#'+c.dataset.from);n.classList.toggle('done',j<occ);n.classList.toggle('cur',j===occ)})}
+function stagePt(el){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/K,(r.top+r.height/2-sr.top)/K]}
+function vplay(sel){const v=$(sel);if(v&&v.classList.contains('has')){const vd=$('video',v);vd.currentTime=0;vd.play().catch(()=>{})}}
+function settle(){if(tw){tw.progress(1);tw=null}anims.forEach(a=>{try{a.finish()}catch(e){}});anims=[]}
+
+function holdT(id,k){const h=TL[id].holds;return h[Math.min(k,h.length-1)]}
+function changeScene(A,B,dir){
+ const a=A?byId[SEQ[A.i]]:null,b=byId[SEQ[B.i]],bid=b.id,T=TL[bid];
+ if(a)$$('video',a).forEach(v=>v.pause());
+ visit(B.i);b.classList.add('show');
+ const first=SEQ.indexOf(bid)===B.i; // hubs revisit: jump to hold
+ if(dir>0&&!(b.dataset.hub&&!first)){T.tl.pause(0);tw=T.tl.tweenTo(holdT(bid,B.k))}else T.tl.pause(b.dataset.hub?T.tl.duration():holdT(bid,B.k));
+ if(!a)return;
+ const [x,y]=dir>0?[a,b]:[b,a];let type=TR[y.id]||'zoom',org=null;
+ if(y.dataset.parent===x.id){type='dive';org=stagePt($('#'+y.dataset.from))}else if(x.dataset.parent===y.id){type='surface';org=stagePt($('#'+x.dataset.from))}
+ if(dir<0)type=type==='dive'?'dive':type==='surface'?'surface':'fade';
+ const [ko,ki,D]=KF[type];const o=org?`${org[0]}px ${org[1]}px`:'50% 50%';a.style.transformOrigin=b.style.transformOrigin=o;
+ const rev=f=>[...f].reverse().map(k=>{const c={...k};if(c.offset!=null)c.offset=1-c.offset;return c});
+ const opt={duration:dir<0?D*.6:D,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
+ const an1=a.animate(dir>0?ko:rev(ki),opt),an2=b.animate(dir>0?ki:rev(ko),opt);anims=[an1,an2];
+ a.style.zIndex=dir>0&&type==='wipe'?1:2;b.style.zIndex=dir>0&&type!=='surface'?3:1;if(type==='wipe'&&dir>0){a.style.zIndex=1;b.style.zIndex=3}
+ an1.onfinish=()=>{a.classList.remove('show');an1.cancel();a.style.zIndex=''};an2.onfinish=()=>{an2.cancel();b.style.zIndex=''};
+}
+function go(t){t=Math.max(0,Math.min(steps.length-1,t));if(t===cur)return;settle();
+ const A=steps[cur],B=steps[t],dir=t>cur?1:-1,id=SEQ[B.i];
+ if(A&&A.i===B.i){const T=TL[id];if(dir>0&&t===cur+1)tw=T.tl.tweenTo(holdT(id,B.k));else T.tl.pause(holdT(id,B.k))}
+ else if(A&&Math.abs(t-cur)>1){byId[SEQ[A.i]].classList.remove('show');changeScene(null,B,1);TL[id].tl.pause(holdT(id,B.k));settle()}
+ else changeScene(A,B,dir);
+ cur=t;hud()}
+
+let t0=null;
+function hud(){const s=byId[SEQ[steps[cur].i]];$('#actl').textContent=s.dataset.act||'';$('#pg').textContent=`${cur+1} / ${steps.length}`;$('#bar').style.width=(cur/(steps.length-1)*100)+'%';
+ const nx=steps[cur+1];const el=t0?Math.floor((Date.now()-t0)/1000):0;const N=$('#notes');N.textContent='';
+ const add=(b,t)=>{const p=document.createElement('div'),bb=document.createElement('b');bb.textContent=b;p.append(bb,' '+t);N.append(p)};
+ add('段落',`${s.dataset.act||''} · 计划 ${s.dataset.t||''}`);add('已讲',`${Math.floor(el/60)}:${String(el%60).padStart(2,'0')}`);add('下一步',nx?(nx.i!==steps[cur].i?'换场 → '+(byId[SEQ[nx.i]].dataset.act||''):'本页下一个镜头'):'（结束）')}
+setInterval(()=>{if(document.body.classList.contains('nt'))hud()},1000);
+
+/* ---------- input ---------- */
+let jump='';
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+ if(!t0&&cur>=0)t0=Date.now();
+ if(/^[0-9]$/.test(k)){jump+=k;return}
+ if(k==='Enter'&&jump){go(+jump-1);jump='';e.preventDefault();return}jump='';
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();document.body.classList.add('go');if(document.body.classList.contains('blk'))return document.body.classList.remove('blk');go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(steps.length-1);
+ else if('bB.wW'.includes(k))document.body.classList.toggle('blk');
+ else if(k==='n'||k==='N'){document.body.classList.toggle('nt');hud()}
+ else if(k==='h'||k==='H')document.body.classList.toggle('nohud');
+ else if(k==='f'||k==='F'||k==='F5'){e.preventDefault();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}}});
+addEventListener('click',e=>{if(e.target.closest('.vslot'))return;document.body.classList.add('go');go(cur+1)});
+addEventListener('contextmenu',e=>{e.preventDefault();go(cur-1)});
+let mt;addEventListener('mousemove',()=>{document.body.classList.add('cur');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('cur'),1500)});
+let tx0=null;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx0=null});
+for(const v of $$('.vslot')){const inp=$('input',v),vd=$('video',v);const load=f=>{if(!f||!f.type.startsWith('video'))return;vd.src=URL.createObjectURL(f);v.classList.add('has')};
+ $('button',v).addEventListener('click',e=>{e.stopPropagation();inp.click()});inp.addEventListener('change',()=>load(inp.files[0]));
+ v.addEventListener('dragover',e=>e.preventDefault());v.addEventListener('drop',e=>{e.preventDefault();load(e.dataTransfer.files[0])});
+ v.addEventListener('click',e=>{e.stopPropagation();if(v.classList.contains('has'))vd.paused?vd.play():vd.pause()})}
+
+window.claude?.hot?.snapshot?.(()=>({cur}));
+const start=d=>{const c=d&&Number.isInteger(d.cur)?d.cur:0;go(c);if(c>0)document.body.classList.add('go')};
+document.fonts.ready.then(()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})});
+window.__deck={go,TL,steps:()=>steps.length,cur:()=>cur};
+}
+</script>
+</body>
+</html>
